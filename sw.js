@@ -1,5 +1,5 @@
 /* Mes 24H Chrono : fonctionnement hors ligne. Changer VERSION à chaque mise à jour du site. */
-const VERSION = 'm24-4.9.1';
+const VERSION = 'm24-4.9.2';
 const FICHIERS = ['./', './index.html', './manifest.webmanifest', './icone-180.png', './icone-192.png', './icone-512.png'];
 
 self.addEventListener('install', e => {

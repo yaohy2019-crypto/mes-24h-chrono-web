@@ -1,4 +1,4 @@
-# Mes 24H Chrono 4.9.1
+# Mes 24H Chrono 4.9.2
 
 Version web installable de Mes 24H Chrono : iPhone, Android et navigateur, utilisable sans connexion.
 
