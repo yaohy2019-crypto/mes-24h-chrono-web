@@ -326,7 +326,7 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 28px}
 @media (prefers-reduced-motion:reduce){.voile.alarme .feuille,.voile.alarme .tete h3::before{animation:none}}
 
 /* formules payantes (fin d'essai) : l'année est mise en avant */
-.offres{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;align-items:end;margin-top:4px}
+.offres{display:grid;grid-template-columns:1fr 1.18fr;gap:8px;align-items:end;margin-top:4px}
 .offre-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--surface);color:var(--encre);border:1.5px solid var(--ligne);border-radius:var(--r-p);padding:14px 6px 12px;font:inherit;cursor:pointer;min-height:44px;transition:border-color .15s,box-shadow .15s}
 .offre-c .o-n{font-weight:700;font-size:.92rem}
 .offre-c .o-p{font:800 1.25rem/1.1 var(--f-titre);margin-top:4px}
@@ -370,6 +370,8 @@ button .ic:not([style]),.onglets .ic,.btn .ic{color:currentColor}
 .e.e-ic svg{width:25px;height:25px}
 .menu button .e.e-ic{width:48px;height:48px}.badge .e.e-ic{width:42px;height:42px}
 .emojis button .ic{width:24px;height:24px;vertical-align:middle}
+.code-lic{resize:none;min-height:88px;font-size:.8rem;line-height:1.35;letter-spacing:.02em;word-break:break-all;text-transform:uppercase}
+.code-lic::placeholder{text-transform:none;word-break:normal;letter-spacing:0;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -378,9 +380,11 @@ button .ic:not([style]),.onglets .ic,.btn .ic{color:currentColor}
 <div class="voile" id="voile" role="dialog" aria-modal="true"><div class="feuille" id="feuille"></div></div>
 <script>
 /*! Capacitor: https://capacitorjs.com/ - MIT License */
-var capacitorExports=function(e){"use strict";var t;e.ExceptionCode=void 0,(t=e.ExceptionCode||(e.ExceptionCode={})).Unimplemented="UNIMPLEMENTED",t.Unavailable="UNAVAILABLE";class n extends Error{constructor(e,t,n){super(e),this.message=e,this.code=t,this.data=n}}const s=t=>{const s=t.CapacitorCustomPlatform||null,r=t.Capacitor||{},i=r.Plugins=r.Plugins||{},o=()=>null!==s?s.name:(e=>{var t,n;return(null==e?void 0:e.androidBridge)?"android":(null===(n=null===(t=null==e?void 0:e.webkit)||void 0===t?void 0:t.messageHandlers)||void 0===n?void 0:n.bridge)?"ios":"web"})(t),a=e=>{var t;return null===(t=r.PluginHeaders)||void 0===t?void 0:t.find(t=>t.name===e)},c=new Map;return r.convertFileSrc||(r.convertFileSrc=e=>e),r.getPlatform=o,r.handleError=e=>t.console.error(e),r.isNativePlatform=()=>"web"!==o(),r.isPluginAvailable=e=>{const t=c.get(e);return!!(null==t?void 0:t.platforms.has(o()))||!!a(e)},r.registerPlugin=(t,d={})=>{const l=c.get(t);if(l)return console.warn(`Capacitor plugin "${t}" already registered. Cannot register plugins twice.`),l.proxy;const u=o(),p=a(t);let m;const h=i=>{let o;const a=(...a)=>{const c=(async()=>(!m&&u in d?m=m="function"==typeof d[u]?await d[u]():d[u]:null!==s&&!m&&"web"in d&&(m=m="function"==typeof d.web?await d.web():d.web),m))().then(s=>{const c=((s,i)=>{var o,a;if(!p){if(s)return null===(a=s[i])||void 0===a?void 0:a.bind(s);throw new n(`"${t}" plugin is not implemented on ${u}`,e.ExceptionCode.Unimplemented)}{const e=null==p?void 0:p.methods.find(e=>i===e.name);if(e)return"promise"===e.rtype?e=>r.nativePromise(t,i.toString(),e):(e,n)=>r.nativeCallback(t,i.toString(),e,n);if(s)return null===(o=s[i])||void 0===o?void 0:o.bind(s)}})(s,i);if(c){const e=c(...a);return o=null==e?void 0:e.remove,e}throw new n(`"${t}.${i}()" is not implemented on ${u}`,e.ExceptionCode.Unimplemented)});return"addListener"===i&&(c.remove=async()=>o()),c};return a.toString=()=>`${i.toString()}() { [capacitor code] }`,Object.defineProperty(a,"name",{value:i,writable:!1,configurable:!1}),a},w=h("addListener"),g=h("removeListener"),f=(e,t)=>{const n=w({eventName:e},t),s=async()=>{const s=await n;g({eventName:e,callbackId:s},t)},r=new Promise(e=>n.then(()=>e({remove:s})));return r.remove=async()=>{console.warn("Using addListener() without 'await' is deprecated."),await s()},r},v=new Proxy({},{get(e,t){switch(t){case"$$typeof":return;case"toJSON":return()=>({});case"addListener":return p?f:w;case"removeListener":return g;default:return h(t)}}});return i[t]=v,c.set(t,{name:t,proxy:v,platforms:new Set([...Object.keys(d),...p?[u]:[]])}),v},r.Exception=n,r.DEBUG=!!r.DEBUG,r.isLoggingEnabled=!!r.isLoggingEnabled,r},r=(e=>e.Capacitor=s(e))("undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:"undefined"!=typeof window?window:"undefined"!=typeof global?global:{}),i=r.registerPlugin;class o{constructor(){this.listeners={},this.retainedEventArguments={},this.windowListeners={}}addListener(e,t){let n=!1;this.listeners[e]||(this.listeners[e]=[],n=!0),this.listeners[e].push(t);const s=this.windowListeners[e];s&&!s.registered&&this.addWindowListener(s),n&&this.sendRetainedArgumentsForEvent(e);return Promise.resolve({remove:async()=>this.removeListener(e,t)})}async removeAllListeners(){this.listeners={};for(const e in this.windowListeners)this.removeWindowListener(this.windowListeners[e]);this.windowListeners={}}notifyListeners(e,t,n){const s=this.listeners[e];if(s)s.forEach(e=>e(t));else if(n){let n=this.retainedEventArguments[e];n||(n=[]),n.push(t),this.retainedEventArguments[e]=n}}hasListeners(e){var t;return!!(null===(t=this.listeners[e])||void 0===t?void 0:t.length)}registerWindowListener(e,t){this.windowListeners[t]={registered:!1,windowEventName:e,pluginEventName:t,handler:e=>{this.notifyListeners(t,e)}}}unimplemented(t="not implemented"){return new r.Exception(t,e.ExceptionCode.Unimplemented)}unavailable(t="not available"){return new r.Exception(t,e.ExceptionCode.Unavailable)}async removeListener(e,t){const n=this.listeners[e];if(!n)return;const s=n.indexOf(t);this.listeners[e].splice(s,1),this.listeners[e].length||this.removeWindowListener(this.windowListeners[e])}addWindowListener(e){window.addEventListener(e.windowEventName,e.handler),e.registered=!0}removeWindowListener(e){e&&(window.removeEventListener(e.windowEventName,e.handler),e.registered=!1)}sendRetainedArgumentsForEvent(e){const t=this.retainedEventArguments[e];t&&(delete this.retainedEventArguments[e],t.forEach(t=>{this.notifyListeners(e,t)}))}}const a=i("WebView"),c=e=>encodeURIComponent(e).replace(/%(2[346B]|5E|60|7C)/g,decodeURIComponent).replace(/[()]/g,escape),d=e=>e.replace(/(%[\dA-F]{2})+/gi,decodeURIComponent);class l extends o{async getCookies(){const e=document.cookie,t={};return e.split(";").forEach(e=>{if(e.length<=0)return;let[n,s]=e.replace(/=/,"CAP_COOKIE").split("CAP_COOKIE");n=d(n).trim(),s=d(s).trim(),t[n]=s}),t}async setCookie(e){try{const t=c(e.key),n=c(e.value),s=e.expires?`; expires=${e.expires.replace("expires=","")}`:"",r=(e.path||"/").replace("path=",""),i=null!=e.url&&e.url.length>0?`domain=${e.url}`:"";document.cookie=`${t}=${n||""}${s}; path=${r}; ${i};`}catch(e){return Promise.reject(e)}}async deleteCookie(e){try{document.cookie=`${e.key}=; Max-Age=0`}catch(e){return Promise.reject(e)}}async clearCookies(){try{const e=document.cookie.split(";")||[];for(const t of e)document.cookie=t.replace(/^ +/,"").replace(/=.*/,`=;expires=${(new Date).toUTCString()};path=/`)}catch(e){return Promise.reject(e)}}async clearAllCookies(){try{await this.clearCookies()}catch(e){return Promise.reject(e)}}}const u=i("CapacitorCookies",{web:()=>new l}),p=(e,t={})=>{const n=Object.assign({method:e.method||"GET",headers:e.headers},t),s=((e={})=>{const t=Object.keys(e);return Object.keys(e).map(e=>e.toLocaleLowerCase()).reduce((n,s,r)=>(n[s]=e[t[r]],n),{})})(e.headers)["content-type"]||"";if("string"==typeof e.data)n.body=e.data;else if(s.includes("application/x-www-form-urlencoded")){const t=new URLSearchParams;for(const[n,s]of Object.entries(e.data||{}))t.set(n,s);n.body=t.toString()}else if(s.includes("multipart/form-data")||e.data instanceof FormData){const t=new FormData;if(e.data instanceof FormData)e.data.forEach((e,n)=>{t.append(n,e)});else for(const n of Object.keys(e.data))t.append(n,e.data[n]);n.body=t;const s=new Headers(n.headers);s.delete("content-type"),n.headers=s}else(s.includes("application/json")||"object"==typeof e.data)&&(n.body=JSON.stringify(e.data));return n};class m extends o{async request(e){const t=p(e,e.webFetchExtra),n=((e,t=!0)=>e?Object.entries(e).reduce((e,n)=>{const[s,r]=n;let i,o;return Array.isArray(r)?(o="",r.forEach(e=>{i=t?encodeURIComponent(e):e,o+=`${s}=${i}&`}),o.slice(0,-1)):(i=t?encodeURIComponent(r):r,o=`${s}=${i}`),`${e}&${o}`},"").substr(1):null)(e.params,e.shouldEncodeUrlParams),s=n?`${e.url}?${n}`:e.url,r=await fetch(s,t),i=r.headers.get("content-type")||"";let o,a,{responseType:c="text"}=r.ok?e:{};switch(i.includes("application/json")&&(c="json"),c){case"arraybuffer":case"blob":a=await r.blob(),o=await(async e=>new Promise((t,n)=>{const s=new FileReader;s.onload=()=>{const e=s.result;t(e.indexOf(",")>=0?e.split(",")[1]:e)},s.onerror=e=>n(e),s.readAsDataURL(e)}))(a);break;case"json":o=await r.json();break;default:o=await r.text()}const d={};return r.headers.forEach((e,t)=>{d[t]=e}),{data:o,headers:d,status:r.status,url:r.url}}async get(e){return this.request(Object.assign(Object.assign({},e),{method:"GET"}))}async post(e){return this.request(Object.assign(Object.assign({},e),{method:"POST"}))}async put(e){return this.request(Object.assign(Object.assign({},e),{method:"PUT"}))}async patch(e){return this.request(Object.assign(Object.assign({},e),{method:"PATCH"}))}async delete(e){return this.request(Object.assign(Object.assign({},e),{method:"DELETE"}))}}const h=i("CapacitorHttp",{web:()=>new m});return e.Capacitor=r,e.CapacitorCookies=u,e.CapacitorException=n,e.CapacitorHttp=h,e.WebPlugin=o,e.WebView=a,e.buildRequestInit=p,e.registerPlugin=i,Object.defineProperty(e,"__esModule",{value:!0}),e}({});
-//# sourceMappingURL=capacitor.js.map
-
+var capacitorExports=function(e){"use strict";var t;e.ExceptionCode=void 0,(t=e.ExceptionCode||(e.ExceptionCode={})).Unimplemented="UNIMPLEMENTED",t.Unavailable="UNAVAILABLE";class n extends Error{constructor(e,t,n){super(e),this.message=e,this.code=t,this.data=n}}const s=t=>{const s=t.CapacitorCustomPlatform||null,r=t.Capacitor||{},i=r.Plugins=r.Plugins||{},a=()=>null!==s?s.name:(e=>{var t,n;return(null==e?void 0:e.androidBridge)?"android":(null===(n=null===(t=null==e?void 0:e.webkit)||void 0===t?void 0:t.messageHandlers)||void 0===n?void 0:n.bridge)?"ios":"web"})(t),o=e=>{var t;return null===(t=r.PluginHeaders)||void 0===t?void 0:t.find(t=>t.name===e)},c=new Map;return r.convertFileSrc||(r.convertFileSrc=e=>e),r.getPlatform=a,r.handleError=e=>t.console.error(e),r.isNativePlatform=()=>"web"!==a(),r.isPluginAvailable=e=>{const t=c.get(e);return!!(null==t?void 0:t.platforms.has(a()))||!!o(e)},r.registerPlugin=(t,l={})=>{const d=c.get(t);if(d)return console.warn(`Capacitor plugin "${t}" already registered. Cannot register plugins twice.`),d.proxy;const u=a(),p=o(t);let m;const h=i=>{let a;const o=(...o)=>{const c=(async()=>(!m&&u in l?m=m="function"==typeof l[u]?await l[u]():l[u]:null!==s&&!m&&"web"in l&&(m=m="function"==typeof l.web?await l.web():l.web),m))().then(s=>{const c=((s,i)=>{var a,o;if(!p){if(s)return null===(o=s[i])||void 0===o?void 0:o.bind(s);throw new n(`"${t}" plugin is not implemented on ${u}`,e.ExceptionCode.Unimplemented)}{const e=null==p?void 0:p.methods.find(e=>i===e.name);if(e)return"promise"===e.rtype?e=>r.nativePromise(t,i.toString(),e):(e,n)=>r.nativeCallback(t,i.toString(),e,n);if(s)return null===(a=s[i])||void 0===a?void 0:a.bind(s)}})(s,i);if(c){const e=c(...o);return a=null==e?void 0:e.remove,e}throw new n(`"${t}.${i}()" is not implemented on ${u}`,e.ExceptionCode.Unimplemented)});return"addListener"===i&&(c.remove=async()=>a()),c};return o.toString=()=>`${i.toString()}() { [capacitor code] }`,Object.defineProperty(o,"name",{value:i,writable:!1,configurable:!1}),o},w=h("addListener"),g=h("removeListener"),v=(e,t)=>{const n=w({eventName:e},t).then(e=>e),s=async()=>{const t=await n;await g({eventName:e,callbackId:t})},r=new Promise(e=>n.then(()=>e({remove:s})));return r.remove=async()=>{console.warn("Using addListener() without 'await' is deprecated."),await s()},r},y=new Proxy({},{get(e,t){switch(t){case"$$typeof":return;case"toJSON":return()=>({});case"addListener":return p?v:w;case"removeListener":return g;default:return h(t)}}});return i[t]=y,c.set(t,{name:t,proxy:y,platforms:new Set([...Object.keys(l),...p?[u]:[]])}),y},r.Exception=n,r.DEBUG=!!r.DEBUG,r.isLoggingEnabled=!!r.isLoggingEnabled,r},r=(e=>e.Capacitor=s(e))("undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:"undefined"!=typeof window?window:"undefined"!=typeof global?global:{}),i=r.registerPlugin;class a{constructor(){this.listeners={},this.retainedEventArguments={},this.windowListeners={}}addListener(e,t){let n=!1;this.listeners[e]||(this.listeners[e]=[],n=!0),this.listeners[e].push(t);const s=this.windowListeners[e];s&&!s.registered&&this.addWindowListener(s),n&&this.sendRetainedArgumentsForEvent(e);return Promise.resolve({remove:async()=>this.removeListener(e,t)})}async removeAllListeners(){this.listeners={};for(const e in this.windowListeners)this.removeWindowListener(this.windowListeners[e]);this.windowListeners={}}notifyListeners(e,t,n){const s=this.listeners[e];if(s)s.forEach(e=>e(t));else if(n){let n=this.retainedEventArguments[e];n||(n=[]),n.push(t),this.retainedEventArguments[e]=n}}hasListeners(e){var t;return!!(null===(t=this.listeners[e])||void 0===t?void 0:t.length)}registerWindowListener(e,t){this.windowListeners[t]={registered:!1,windowEventName:e,pluginEventName:t,handler:e=>{this.notifyListeners(t,e)}}}unimplemented(t="not implemented"){return new r.Exception(t,e.ExceptionCode.Unimplemented)}unavailable(t="not available"){return new r.Exception(t,e.ExceptionCode.Unavailable)}async removeListener(e,t){const n=this.listeners[e];if(!n)return;const s=n.indexOf(t);-1!==s&&this.listeners[e].splice(s,1),this.listeners[e].length||this.removeWindowListener(this.windowListeners[e])}addWindowListener(e){window.addEventListener(e.windowEventName,e.handler),e.registered=!0}removeWindowListener(e){e&&(window.removeEventListener(e.windowEventName,e.handler),e.registered=!1)}sendRetainedArgumentsForEvent(e){const t=this.retainedEventArguments[e];t&&(delete this.retainedEventArguments[e],t.forEach(t=>{this.notifyListeners(e,t)}))}}const o=i("WebView"),c=e=>encodeURIComponent(e).replace(/%(2[346B]|5E|60|7C)/g,decodeURIComponent).replace(/[()]/g,escape),l=e=>e.replace(/(%[\dA-F]{2})+/gi,decodeURIComponent);class d extends a{async getCookies(){const e=document.cookie,t={};return e.split(";").forEach(e=>{if(e.length<=0)return;let[n,s]=e.replace(/=/,"CAP_COOKIE").split("CAP_COOKIE");n=l(n).trim(),s=l(s).trim(),t[n]=s}),t}async setCookie(e){try{const t=c(e.key),n=c(e.value),s=e.expires?`; expires=${e.expires.replace("expires=","")}`:"",r=(e.path||"/").replace("path=",""),i=null!=e.url&&e.url.length>0?`domain=${e.url}`:"";document.cookie=`${t}=${n||""}${s}; path=${r}; ${i};`}catch(e){return Promise.reject(e)}}async deleteCookie(e){try{document.cookie=`${e.key}=; Max-Age=0`}catch(e){return Promise.reject(e)}}async clearCookies(){try{const e=document.cookie.split(";")||[];for(const t of e)document.cookie=t.replace(/^ +/,"").replace(/=.*/,`=;expires=${(new Date).toUTCString()};path=/`)}catch(e){return Promise.reject(e)}}async clearAllCookies(){try{await this.clearCookies()}catch(e){return Promise.reject(e)}}}const u=i("CapacitorCookies",{web:()=>new d}),p=(e,t={})=>{const n=Object.assign({method:e.method||"GET",headers:e.headers},t),s=((e={})=>{const t=Object.keys(e);return Object.keys(e).map(e=>e.toLocaleLowerCase()).reduce((n,s,r)=>(n[s]=e[t[r]],n),{})})(e.headers)["content-type"]||"";if("string"==typeof e.data)n.body=e.data;else if(s.includes("application/x-www-form-urlencoded")){const t=new URLSearchParams;for(const[n,s]of Object.entries(e.data||{}))t.set(n,s);n.body=t.toString()}else if(s.includes("multipart/form-data")||e.data instanceof FormData){const t=new FormData;if(e.data instanceof FormData)e.data.forEach((e,n)=>{t.append(n,e)});else for(const n of Object.keys(e.data))t.append(n,e.data[n]);n.body=t;const s=new Headers(n.headers);s.delete("content-type"),n.headers=s}else(s.includes("application/json")||"object"==typeof e.data)&&(n.body=JSON.stringify(e.data));return n};class m extends a{async request(e){const t=p(e,e.webFetchExtra),n=((e,t=!0)=>e?Object.entries(e).reduce((e,n)=>{const[s,r]=n;let i,a;return Array.isArray(r)?(a="",r.forEach(e=>{i=t?encodeURIComponent(e):e,a+=`${s}=${i}&`}),a.slice(0,-1)):(i=t?encodeURIComponent(r):r,a=`${s}=${i}`),`${e}&${a}`},"").substr(1):null)(e.params,e.shouldEncodeUrlParams),s=n?`${e.url}?${n}`:e.url,r=await fetch(s,t),i=r.headers.get("content-type")||"";let a,o,{responseType:c="text"}=r.ok?e:{};switch(i.includes("application/json")&&(c="json"),c){case"arraybuffer":case"blob":o=await r.blob(),a=await(async e=>new Promise((t,n)=>{const s=new FileReader;s.onload=()=>{const e=s.result;t(e.indexOf(",")>=0?e.split(",")[1]:e)},s.onerror=e=>n(e),s.readAsDataURL(e)}))(o);break;case"json":a=await r.json();break;default:a=await r.text()}const l={};return r.headers.forEach((e,t)=>{l[t]=e}),{data:a,headers:l,status:r.status,url:r.url}}async get(e){return this.request(Object.assign(Object.assign({},e),{method:"GET"}))}async post(e){return this.request(Object.assign(Object.assign({},e),{method:"POST"}))}async put(e){return this.request(Object.assign(Object.assign({},e),{method:"PUT"}))}async patch(e){return this.request(Object.assign(Object.assign({},e),{method:"PATCH"}))}async delete(e){return this.request(Object.assign(Object.assign({},e),{method:"DELETE"}))}}const h=i("CapacitorHttp",{web:()=>new m});var w,g;e.SystemBarsStyle=void 0,(w=e.SystemBarsStyle||(e.SystemBarsStyle={})).Dark="DARK",w.Light="LIGHT",w.Default="DEFAULT",e.SystemBarType=void 0,(g=e.SystemBarType||(e.SystemBarType={})).StatusBar="StatusBar",g.NavigationBar="NavigationBar";class v extends a{async setStyle(){this.unavailable("not available for web")}async setAnimation(){this.unavailable("not available for web")}async show(){this.unavailable("not available for web")}async hide(){this.unavailable("not available for web")}}const y=i("SystemBars",{web:()=>new v});return e.Capacitor=r,e.CapacitorCookies=u,e.CapacitorException=n,e.CapacitorHttp=h,e.SystemBars=y,e.WebPlugin=a,e.WebView=o,e.buildRequestInit=p,e.registerPlugin=i,Object.defineProperty(e,"__esModule",{value:!0}),e}({});
+</script>
+<script>
+/*! TweetNaCl-js 1.0.3 (nacl.min.js) - domaine public - https://tweetnacl.js.org */
+!function(i){"use strict";var m=function(r,n){this.hi=0|r,this.lo=0|n},v=function(r){var n,e=new Float64Array(16);if(r)for(n=0;n<r.length;n++)e[n]=r[n];return e},a=function(){throw new Error("no PRNG")},o=new Uint8Array(16),e=new Uint8Array(32);e[0]=9;var c=v(),w=v([1]),g=v([56129,1]),y=v([30883,4953,19914,30187,55467,16705,2637,112,59544,30585,16505,36039,65139,11119,27886,20995]),l=v([61785,9906,39828,60374,45398,33411,5274,224,53552,61171,33010,6542,64743,22239,55772,9222]),t=v([54554,36645,11616,51542,42930,38181,51040,26924,56412,64982,57905,49316,21502,52590,14035,8553]),f=v([26200,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214]),s=v([41136,18958,6951,50414,58488,44335,6150,12099,55207,15867,153,11085,57099,20417,9344,11139]);function h(r,n){return r<<n|r>>>32-n}function b(r,n){var e=255&r[n+3];return(e=(e=e<<8|255&r[n+2])<<8|255&r[n+1])<<8|255&r[n+0]}function B(r,n){var e=r[n]<<24|r[n+1]<<16|r[n+2]<<8|r[n+3],t=r[n+4]<<24|r[n+5]<<16|r[n+6]<<8|r[n+7];return new m(e,t)}function p(r,n,e){var t;for(t=0;t<4;t++)r[n+t]=255&e,e>>>=8}function S(r,n,e){r[n]=e.hi>>24&255,r[n+1]=e.hi>>16&255,r[n+2]=e.hi>>8&255,r[n+3]=255&e.hi,r[n+4]=e.lo>>24&255,r[n+5]=e.lo>>16&255,r[n+6]=e.lo>>8&255,r[n+7]=255&e.lo}function u(r,n,e,t,o){var i,a=0;for(i=0;i<o;i++)a|=r[n+i]^e[t+i];return(1&a-1>>>8)-1}function A(r,n,e,t){return u(r,n,e,t,16)}function _(r,n,e,t){return u(r,n,e,t,32)}function U(r,n,e,t,o){var i,a,f,u=new Uint32Array(16),c=new Uint32Array(16),w=new Uint32Array(16),y=new Uint32Array(4);for(i=0;i<4;i++)c[5*i]=b(t,4*i),c[1+i]=b(e,4*i),c[6+i]=b(n,4*i),c[11+i]=b(e,16+4*i);for(i=0;i<16;i++)w[i]=c[i];for(i=0;i<20;i++){for(a=0;a<4;a++){for(f=0;f<4;f++)y[f]=c[(5*a+4*f)%16];for(y[1]^=h(y[0]+y[3]|0,7),y[2]^=h(y[1]+y[0]|0,9),y[3]^=h(y[2]+y[1]|0,13),y[0]^=h(y[3]+y[2]|0,18),f=0;f<4;f++)u[4*a+(a+f)%4]=y[f]}for(f=0;f<16;f++)c[f]=u[f]}if(o){for(i=0;i<16;i++)c[i]=c[i]+w[i]|0;for(i=0;i<4;i++)c[5*i]=c[5*i]-b(t,4*i)|0,c[6+i]=c[6+i]-b(n,4*i)|0;for(i=0;i<4;i++)p(r,4*i,c[5*i]),p(r,16+4*i,c[6+i])}else for(i=0;i<16;i++)p(r,4*i,c[i]+w[i]|0)}function E(r,n,e,t){U(r,n,e,t,!1)}function x(r,n,e,t){return U(r,n,e,t,!0),0}var d=new Uint8Array([101,120,112,97,110,100,32,51,50,45,98,121,116,101,32,107]);function K(r,n,e,t,o,i,a){var f,u,c=new Uint8Array(16),w=new Uint8Array(64);if(!o)return 0;for(u=0;u<16;u++)c[u]=0;for(u=0;u<8;u++)c[u]=i[u];for(;64<=o;){for(E(w,c,a,d),u=0;u<64;u++)r[n+u]=(e?e[t+u]:0)^w[u];for(f=1,u=8;u<16;u++)f=f+(255&c[u])|0,c[u]=255&f,f>>>=8;o-=64,n+=64,e&&(t+=64)}if(0<o)for(E(w,c,a,d),u=0;u<o;u++)r[n+u]=(e?e[t+u]:0)^w[u];return 0}function Y(r,n,e,t,o){return K(r,n,null,0,e,t,o)}function L(r,n,e,t,o){var i=new Uint8Array(32);return x(i,t,o,d),Y(r,n,e,t.subarray(16),i)}function T(r,n,e,t,o,i,a){var f=new Uint8Array(32);return x(f,i,a,d),K(r,n,e,t,o,i.subarray(16),f)}function k(r,n){var e,t=0;for(e=0;e<17;e++)t=t+(r[e]+n[e]|0)|0,r[e]=255&t,t>>>=8}var z=new Uint32Array([5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,252]);function R(r,n,e,t,o,i){var a,f,u,c,w=new Uint32Array(17),y=new Uint32Array(17),l=new Uint32Array(17),s=new Uint32Array(17),h=new Uint32Array(17);for(u=0;u<17;u++)y[u]=l[u]=0;for(u=0;u<16;u++)y[u]=i[u];for(y[3]&=15,y[4]&=252,y[7]&=15,y[8]&=252,y[11]&=15,y[12]&=252,y[15]&=15;0<o;){for(u=0;u<17;u++)s[u]=0;for(u=0;u<16&&u<o;++u)s[u]=e[t+u];for(s[u]=1,t+=u,o-=u,k(l,s),f=0;f<17;f++)for(u=w[f]=0;u<17;u++)w[f]=w[f]+l[u]*(u<=f?y[f-u]:320*y[f+17-u]|0)|0;for(f=0;f<17;f++)l[f]=w[f];for(u=c=0;u<16;u++)c=c+l[u]|0,l[u]=255&c,c>>>=8;for(c=c+l[16]|0,l[16]=3&c,c=5*(c>>>2)|0,u=0;u<16;u++)c=c+l[u]|0,l[u]=255&c,c>>>=8;c=c+l[16]|0,l[16]=c}for(u=0;u<17;u++)h[u]=l[u];for(k(l,z),a=0|-(l[16]>>>7),u=0;u<17;u++)l[u]^=a&(h[u]^l[u]);for(u=0;u<16;u++)s[u]=i[u+16];for(s[16]=0,k(l,s),u=0;u<16;u++)r[n+u]=l[u];return 0}function P(r,n,e,t,o,i){var a=new Uint8Array(16);return R(a,0,e,t,o,i),A(r,n,a,0)}function M(r,n,e,t,o){var i;if(e<32)return-1;for(T(r,0,n,0,e,t,o),R(r,16,r,32,e-32,r),i=0;i<16;i++)r[i]=0;return 0}function N(r,n,e,t,o){var i,a=new Uint8Array(32);if(e<32)return-1;if(L(a,0,32,t,o),0!==P(n,16,n,32,e-32,a))return-1;for(T(r,0,n,0,e,t,o),i=0;i<32;i++)r[i]=0;return 0}function O(r,n){var e;for(e=0;e<16;e++)r[e]=0|n[e]}function C(r){var n,e;for(e=0;e<16;e++)r[e]+=65536,n=Math.floor(r[e]/65536),r[(e+1)*(e<15?1:0)]+=n-1+37*(n-1)*(15===e?1:0),r[e]-=65536*n}function F(r,n,e){for(var t,o=~(e-1),i=0;i<16;i++)t=o&(r[i]^n[i]),r[i]^=t,n[i]^=t}function Z(r,n){var e,t,o,i=v(),a=v();for(e=0;e<16;e++)a[e]=n[e];for(C(a),C(a),C(a),t=0;t<2;t++){for(i[0]=a[0]-65517,e=1;e<15;e++)i[e]=a[e]-65535-(i[e-1]>>16&1),i[e-1]&=65535;i[15]=a[15]-32767-(i[14]>>16&1),o=i[15]>>16&1,i[14]&=65535,F(a,i,1-o)}for(e=0;e<16;e++)r[2*e]=255&a[e],r[2*e+1]=a[e]>>8}function G(r,n){var e=new Uint8Array(32),t=new Uint8Array(32);return Z(e,r),Z(t,n),_(e,0,t,0)}function q(r){var n=new Uint8Array(32);return Z(n,r),1&n[0]}function D(r,n){var e;for(e=0;e<16;e++)r[e]=n[2*e]+(n[2*e+1]<<8);r[15]&=32767}function I(r,n,e){var t;for(t=0;t<16;t++)r[t]=n[t]+e[t]|0}function V(r,n,e){var t;for(t=0;t<16;t++)r[t]=n[t]-e[t]|0}function X(r,n,e){var t,o,i=new Float64Array(31);for(t=0;t<31;t++)i[t]=0;for(t=0;t<16;t++)for(o=0;o<16;o++)i[t+o]+=n[t]*e[o];for(t=0;t<15;t++)i[t]+=38*i[t+16];for(t=0;t<16;t++)r[t]=i[t];C(r),C(r)}function j(r,n){X(r,n,n)}function H(r,n){var e,t=v();for(e=0;e<16;e++)t[e]=n[e];for(e=253;0<=e;e--)j(t,t),2!==e&&4!==e&&X(t,t,n);for(e=0;e<16;e++)r[e]=t[e]}function J(r,n){var e,t=v();for(e=0;e<16;e++)t[e]=n[e];for(e=250;0<=e;e--)j(t,t),1!==e&&X(t,t,n);for(e=0;e<16;e++)r[e]=t[e]}function Q(r,n,e){var t,o,i=new Uint8Array(32),a=new Float64Array(80),f=v(),u=v(),c=v(),w=v(),y=v(),l=v();for(o=0;o<31;o++)i[o]=n[o];for(i[31]=127&n[31]|64,i[0]&=248,D(a,e),o=0;o<16;o++)u[o]=a[o],w[o]=f[o]=c[o]=0;for(f[0]=w[0]=1,o=254;0<=o;--o)F(f,u,t=i[o>>>3]>>>(7&o)&1),F(c,w,t),I(y,f,c),V(f,f,c),I(c,u,w),V(u,u,w),j(w,y),j(l,f),X(f,c,f),X(c,u,y),I(y,f,c),V(f,f,c),j(u,f),V(c,w,l),X(f,c,g),I(f,f,w),X(c,c,f),X(f,w,l),X(w,u,a),j(u,y),F(f,u,t),F(c,w,t);for(o=0;o<16;o++)a[o+16]=f[o],a[o+32]=c[o],a[o+48]=u[o],a[o+64]=w[o];var s=a.subarray(32),h=a.subarray(16);return H(s,s),X(h,h,s),Z(r,h),0}function W(r,n){return Q(r,n,e)}function $(r,n){return a(n,32),W(r,n)}function rr(r,n,e){var t=new Uint8Array(32);return Q(t,e,n),x(r,o,t,d)}var nr=M,er=N;function tr(){var r,n,e,t=0,o=0,i=0,a=0,f=65535;for(e=0;e<arguments.length;e++)t+=(r=arguments[e].lo)&f,o+=r>>>16,i+=(n=arguments[e].hi)&f,a+=n>>>16;return new m((i+=(o+=t>>>16)>>>16)&f|(a+=i>>>16)<<16,t&f|o<<16)}function or(r,n){return new m(r.hi>>>n,r.lo>>>n|r.hi<<32-n)}function ir(){var r,n=0,e=0;for(r=0;r<arguments.length;r++)n^=arguments[r].lo,e^=arguments[r].hi;return new m(e,n)}function ar(r,n){var e,t,o=32-n;return n<32?(e=r.hi>>>n|r.lo<<o,t=r.lo>>>n|r.hi<<o):n<64&&(e=r.lo>>>n|r.hi<<o,t=r.hi>>>n|r.lo<<o),new m(e,t)}var fr=[new m(1116352408,3609767458),new m(1899447441,602891725),new m(3049323471,3964484399),new m(3921009573,2173295548),new m(961987163,4081628472),new m(1508970993,3053834265),new m(2453635748,2937671579),new m(2870763221,3664609560),new m(3624381080,2734883394),new m(310598401,1164996542),new m(607225278,1323610764),new m(1426881987,3590304994),new m(1925078388,4068182383),new m(2162078206,991336113),new m(2614888103,633803317),new m(3248222580,3479774868),new m(3835390401,2666613458),new m(4022224774,944711139),new m(264347078,2341262773),new m(604807628,2007800933),new m(770255983,1495990901),new m(1249150122,1856431235),new m(1555081692,3175218132),new m(1996064986,2198950837),new m(2554220882,3999719339),new m(2821834349,766784016),new m(2952996808,2566594879),new m(3210313671,3203337956),new m(3336571891,1034457026),new m(3584528711,2466948901),new m(113926993,3758326383),new m(338241895,168717936),new m(666307205,1188179964),new m(773529912,1546045734),new m(1294757372,1522805485),new m(1396182291,2643833823),new m(1695183700,2343527390),new m(1986661051,1014477480),new m(2177026350,1206759142),new m(2456956037,344077627),new m(2730485921,1290863460),new m(2820302411,3158454273),new m(3259730800,3505952657),new m(3345764771,106217008),new m(3516065817,3606008344),new m(3600352804,1432725776),new m(4094571909,1467031594),new m(275423344,851169720),new m(430227734,3100823752),new m(506948616,1363258195),new m(659060556,3750685593),new m(883997877,3785050280),new m(958139571,3318307427),new m(1322822218,3812723403),new m(1537002063,2003034995),new m(1747873779,3602036899),new m(1955562222,1575990012),new m(2024104815,1125592928),new m(2227730452,2716904306),new m(2361852424,442776044),new m(2428436474,593698344),new m(2756734187,3733110249),new m(3204031479,2999351573),new m(3329325298,3815920427),new m(3391569614,3928383900),new m(3515267271,566280711),new m(3940187606,3454069534),new m(4118630271,4000239992),new m(116418474,1914138554),new m(174292421,2731055270),new m(289380356,3203993006),new m(460393269,320620315),new m(685471733,587496836),new m(852142971,1086792851),new m(1017036298,365543100),new m(1126000580,2618297676),new m(1288033470,3409855158),new m(1501505948,4234509866),new m(1607167915,987167468),new m(1816402316,1246189591)];function ur(r,n,e){var t,o,i,a=[],f=[],u=[],c=[];for(o=0;o<8;o++)a[o]=u[o]=B(r,8*o);for(var w,y,l,s,h,v,g,b,p,A,_,U,E,x,d=0;128<=e;){for(o=0;o<16;o++)c[o]=B(n,8*o+d);for(o=0;o<80;o++){for(i=0;i<8;i++)f[i]=u[i];for(t=tr(u[7],ir(ar(x=u[4],14),ar(x,18),ar(x,41)),(p=u[4],A=u[5],_=u[6],0,U=p.hi&A.hi^~p.hi&_.hi,E=p.lo&A.lo^~p.lo&_.lo,new m(U,E)),fr[o],c[o%16]),f[7]=tr(t,ir(ar(b=u[0],28),ar(b,34),ar(b,39)),(l=u[0],s=u[1],h=u[2],0,v=l.hi&s.hi^l.hi&h.hi^s.hi&h.hi,g=l.lo&s.lo^l.lo&h.lo^s.lo&h.lo,new m(v,g))),f[3]=tr(f[3],t),i=0;i<8;i++)u[(i+1)%8]=f[i];if(o%16==15)for(i=0;i<16;i++)c[i]=tr(c[i],c[(i+9)%16],ir(ar(y=c[(i+1)%16],1),ar(y,8),or(y,7)),ir(ar(w=c[(i+14)%16],19),ar(w,61),or(w,6)))}for(o=0;o<8;o++)u[o]=tr(u[o],a[o]),a[o]=u[o];d+=128,e-=128}for(o=0;o<8;o++)S(r,8*o,a[o]);return e}var cr=new Uint8Array([106,9,230,103,243,188,201,8,187,103,174,133,132,202,167,59,60,110,243,114,254,148,248,43,165,79,245,58,95,29,54,241,81,14,82,127,173,230,130,209,155,5,104,140,43,62,108,31,31,131,217,171,251,65,189,107,91,224,205,25,19,126,33,121]);function wr(r,n,e){var t,o=new Uint8Array(64),i=new Uint8Array(256),a=e;for(t=0;t<64;t++)o[t]=cr[t];for(ur(o,n,e),e%=128,t=0;t<256;t++)i[t]=0;for(t=0;t<e;t++)i[t]=n[a-e+t];for(i[e]=128,i[(e=256-128*(e<112?1:0))-9]=0,S(i,e-8,new m(a/536870912|0,a<<3)),ur(o,i,e),t=0;t<64;t++)r[t]=o[t];return 0}function yr(r,n){var e=v(),t=v(),o=v(),i=v(),a=v(),f=v(),u=v(),c=v(),w=v();V(e,r[1],r[0]),V(w,n[1],n[0]),X(e,e,w),I(t,r[0],r[1]),I(w,n[0],n[1]),X(t,t,w),X(o,r[3],n[3]),X(o,o,l),X(i,r[2],n[2]),I(i,i,i),V(a,t,e),V(f,i,o),I(u,i,o),I(c,t,e),X(r[0],a,f),X(r[1],c,u),X(r[2],u,f),X(r[3],a,c)}function lr(r,n,e){var t;for(t=0;t<4;t++)F(r[t],n[t],e)}function sr(r,n){var e=v(),t=v(),o=v();H(o,n[2]),X(e,n[0],o),X(t,n[1],o),Z(r,t),r[31]^=q(e)<<7}function hr(r,n,e){var t,o;for(O(r[0],c),O(r[1],w),O(r[2],w),O(r[3],c),o=255;0<=o;--o)lr(r,n,t=e[o/8|0]>>(7&o)&1),yr(n,r),yr(r,r),lr(r,n,t)}function vr(r,n){var e=[v(),v(),v(),v()];O(e[0],t),O(e[1],f),O(e[2],w),X(e[3],t,f),hr(r,e,n)}function gr(r,n,e){var t,o=new Uint8Array(64),i=[v(),v(),v(),v()];for(e||a(n,32),wr(o,n,32),o[0]&=248,o[31]&=127,o[31]|=64,vr(i,o),sr(r,i),t=0;t<32;t++)n[t+32]=r[t];return 0}var br=new Float64Array([237,211,245,92,26,99,18,88,214,156,247,162,222,249,222,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16]);function pr(r,n){var e,t,o,i;for(t=63;32<=t;--t){for(e=0,o=t-32,i=t-12;o<i;++o)n[o]+=e-16*n[t]*br[o-(t-32)],e=Math.floor((n[o]+128)/256),n[o]-=256*e;n[o]+=e,n[t]=0}for(o=e=0;o<32;o++)n[o]+=e-(n[31]>>4)*br[o],e=n[o]>>8,n[o]&=255;for(o=0;o<32;o++)n[o]-=e*br[o];for(t=0;t<32;t++)n[t+1]+=n[t]>>8,r[t]=255&n[t]}function Ar(r){var n,e=new Float64Array(64);for(n=0;n<64;n++)e[n]=r[n];for(n=0;n<64;n++)r[n]=0;pr(r,e)}function _r(r,n,e,t){var o,i,a=new Uint8Array(64),f=new Uint8Array(64),u=new Uint8Array(64),c=new Float64Array(64),w=[v(),v(),v(),v()];wr(a,t,32),a[0]&=248,a[31]&=127,a[31]|=64;var y=e+64;for(o=0;o<e;o++)r[64+o]=n[o];for(o=0;o<32;o++)r[32+o]=a[32+o];for(wr(u,r.subarray(32),e+32),Ar(u),vr(w,u),sr(r,w),o=32;o<64;o++)r[o]=t[o];for(wr(f,r,e+64),Ar(f),o=0;o<64;o++)c[o]=0;for(o=0;o<32;o++)c[o]=u[o];for(o=0;o<32;o++)for(i=0;i<32;i++)c[o+i]+=f[o]*a[i];return pr(r.subarray(32),c),y}function Ur(r,n,e,t){var o,i=new Uint8Array(32),a=new Uint8Array(64),f=[v(),v(),v(),v()],u=[v(),v(),v(),v()];if(e<64)return-1;if(function(r,n){var e=v(),t=v(),o=v(),i=v(),a=v(),f=v(),u=v();if(O(r[2],w),D(r[1],n),j(o,r[1]),X(i,o,y),V(o,o,r[2]),I(i,r[2],i),j(a,i),j(f,a),X(u,f,a),X(e,u,o),X(e,e,i),J(e,e),X(e,e,o),X(e,e,i),X(e,e,i),X(r[0],e,i),j(t,r[0]),X(t,t,i),G(t,o)&&X(r[0],r[0],s),j(t,r[0]),X(t,t,i),G(t,o))return 1;q(r[0])===n[31]>>7&&V(r[0],c,r[0]),X(r[3],r[0],r[1])}(u,t))return-1;for(o=0;o<e;o++)r[o]=n[o];for(o=0;o<32;o++)r[o+32]=t[o];if(wr(a,r,e),Ar(a),hr(f,u,a),vr(u,n.subarray(32)),yr(f,u),sr(i,f),e-=64,_(n,0,i,0)){for(o=0;o<e;o++)r[o]=0;return-1}for(o=0;o<e;o++)r[o]=n[o+64];return e}function Er(r,n){if(32!==r.length)throw new Error("bad key size");if(24!==n.length)throw new Error("bad nonce size")}function xr(){for(var r=0;r<arguments.length;r++)if(!(arguments[r]instanceof Uint8Array))throw new TypeError("unexpected type, use Uint8Array")}function dr(r){for(var n=0;n<r.length;n++)r[n]=0}i.lowlevel={crypto_core_hsalsa20:x,crypto_stream_xor:T,crypto_stream:L,crypto_stream_salsa20_xor:K,crypto_stream_salsa20:Y,crypto_onetimeauth:R,crypto_onetimeauth_verify:P,crypto_verify_16:A,crypto_verify_32:_,crypto_secretbox:M,crypto_secretbox_open:N,crypto_scalarmult:Q,crypto_scalarmult_base:W,crypto_box_beforenm:rr,crypto_box_afternm:nr,crypto_box:function(r,n,e,t,o,i){var a=new Uint8Array(32);return rr(a,o,i),nr(r,n,e,t,a)},crypto_box_open:function(r,n,e,t,o,i){var a=new Uint8Array(32);return rr(a,o,i),er(r,n,e,t,a)},crypto_box_keypair:$,crypto_hash:wr,crypto_sign:_r,crypto_sign_keypair:gr,crypto_sign_open:Ur,crypto_secretbox_KEYBYTES:32,crypto_secretbox_NONCEBYTES:24,crypto_secretbox_ZEROBYTES:32,crypto_secretbox_BOXZEROBYTES:16,crypto_scalarmult_BYTES:32,crypto_scalarmult_SCALARBYTES:32,crypto_box_PUBLICKEYBYTES:32,crypto_box_SECRETKEYBYTES:32,crypto_box_BEFORENMBYTES:32,crypto_box_NONCEBYTES:24,crypto_box_ZEROBYTES:32,crypto_box_BOXZEROBYTES:16,crypto_sign_BYTES:64,crypto_sign_PUBLICKEYBYTES:32,crypto_sign_SECRETKEYBYTES:64,crypto_sign_SEEDBYTES:32,crypto_hash_BYTES:64,gf:v,D:y,L:br,pack25519:Z,unpack25519:D,M:X,A:I,S:j,Z:V,pow2523:J,add:yr,set25519:O,modL:pr,scalarmult:hr,scalarbase:vr},i.randomBytes=function(r){var n=new Uint8Array(r);return a(n,r),n},i.secretbox=function(r,n,e){xr(r,n,e),Er(e,n);for(var t=new Uint8Array(32+r.length),o=new Uint8Array(t.length),i=0;i<r.length;i++)t[i+32]=r[i];return M(o,t,t.length,n,e),o.subarray(16)},i.secretbox.open=function(r,n,e){xr(r,n,e),Er(e,n);for(var t=new Uint8Array(16+r.length),o=new Uint8Array(t.length),i=0;i<r.length;i++)t[i+16]=r[i];return t.length<32||0!==N(o,t,t.length,n,e)?null:o.subarray(32)},i.secretbox.keyLength=32,i.secretbox.nonceLength=24,i.secretbox.overheadLength=16,i.scalarMult=function(r,n){if(xr(r,n),32!==r.length)throw new Error("bad n size");if(32!==n.length)throw new Error("bad p size");var e=new Uint8Array(32);return Q(e,r,n),e},i.scalarMult.base=function(r){if(xr(r),32!==r.length)throw new Error("bad n size");var n=new Uint8Array(32);return W(n,r),n},i.scalarMult.scalarLength=32,i.scalarMult.groupElementLength=32,i.box=function(r,n,e,t){var o=i.box.before(e,t);return i.secretbox(r,n,o)},i.box.before=function(r,n){xr(r,n),function(r,n){if(32!==r.length)throw new Error("bad public key size");if(32!==n.length)throw new Error("bad secret key size")}(r,n);var e=new Uint8Array(32);return rr(e,r,n),e},i.box.after=i.secretbox,i.box.open=function(r,n,e,t){var o=i.box.before(e,t);return i.secretbox.open(r,n,o)},i.box.open.after=i.secretbox.open,i.box.keyPair=function(){var r=new Uint8Array(32),n=new Uint8Array(32);return $(r,n),{publicKey:r,secretKey:n}},i.box.keyPair.fromSecretKey=function(r){if(xr(r),32!==r.length)throw new Error("bad secret key size");var n=new Uint8Array(32);return W(n,r),{publicKey:n,secretKey:new Uint8Array(r)}},i.box.publicKeyLength=32,i.box.secretKeyLength=32,i.box.sharedKeyLength=32,i.box.nonceLength=24,i.box.overheadLength=i.secretbox.overheadLength,i.sign=function(r,n){if(xr(r,n),64!==n.length)throw new Error("bad secret key size");var e=new Uint8Array(64+r.length);return _r(e,r,r.length,n),e},i.sign.open=function(r,n){if(xr(r,n),32!==n.length)throw new Error("bad public key size");var e=new Uint8Array(r.length),t=Ur(e,r,r.length,n);if(t<0)return null;for(var o=new Uint8Array(t),i=0;i<o.length;i++)o[i]=e[i];return o},i.sign.detached=function(r,n){for(var e=i.sign(r,n),t=new Uint8Array(64),o=0;o<t.length;o++)t[o]=e[o];return t},i.sign.detached.verify=function(r,n,e){if(xr(r,n,e),64!==n.length)throw new Error("bad signature size");if(32!==e.length)throw new Error("bad public key size");var t,o=new Uint8Array(64+r.length),i=new Uint8Array(64+r.length);for(t=0;t<64;t++)o[t]=n[t];for(t=0;t<r.length;t++)o[t+64]=r[t];return 0<=Ur(i,o,o.length,e)},i.sign.keyPair=function(){var r=new Uint8Array(32),n=new Uint8Array(64);return gr(r,n),{publicKey:r,secretKey:n}},i.sign.keyPair.fromSecretKey=function(r){if(xr(r),64!==r.length)throw new Error("bad secret key size");for(var n=new Uint8Array(32),e=0;e<n.length;e++)n[e]=r[32+e];return{publicKey:n,secretKey:new Uint8Array(r)}},i.sign.keyPair.fromSeed=function(r){if(xr(r),32!==r.length)throw new Error("bad seed size");for(var n=new Uint8Array(32),e=new Uint8Array(64),t=0;t<32;t++)e[t]=r[t];return gr(n,e,!0),{publicKey:n,secretKey:e}},i.sign.publicKeyLength=32,i.sign.secretKeyLength=64,i.sign.seedLength=32,i.sign.signatureLength=64,i.hash=function(r){xr(r);var n=new Uint8Array(64);return wr(n,r,r.length),n},i.hash.hashLength=64,i.verify=function(r,n){return xr(r,n),0!==r.length&&0!==n.length&&(r.length===n.length&&0===u(r,0,n,0,r.length))},i.setPRNG=function(r){a=r},function(){var o="undefined"!=typeof self?self.crypto||self.msCrypto:null;if(o&&o.getRandomValues){i.setPRNG(function(r,n){var e,t=new Uint8Array(n);for(e=0;e<n;e+=65536)o.getRandomValues(t.subarray(e,e+Math.min(n-e,65536)));for(e=0;e<n;e++)r[e]=t[e];dr(t)})}else"undefined"!=typeof require&&(o=require("crypto"))&&o.randomBytes&&i.setPRNG(function(r,n){var e,t=o.randomBytes(n);for(e=0;e<n;e++)r[e]=t[e];dr(t)})}()}("undefined"!=typeof module&&module.exports?module.exports:self.nacl=self.nacl||{});
 </script>
 <script>
 /* =====================================================================
@@ -389,7 +393,7 @@ var capacitorExports=function(e){"use strict";var t;e.ExceptionCode=void 0,(t=e.
    Tout reste sur l'appareil (localStorage). Aucun serveur.
    ===================================================================== */
 'use strict';
-const APP = 'Mes 24H Chrono', APP_VERSION = '4.7', WA = '2250708789158', ESSAI_MOIS = 1;
+const APP = 'Mes 24H Chrono', APP_VERSION = '4.9.1', WA = '2250708789158', ESSAI_MOIS = 1;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -559,8 +563,8 @@ function rejouerJournal(space) {
   let n = 0; const CL = { activities: cleanAct, expenses: cleanExp, goals: cleanGoal, reminders: cleanRem, plans: cleanPlan };
   Object.keys(w.rows).forEach(k => {
     const [tb, id] = k.split('|'); if (!CL[tb] || !id) return; const v = w.rows[k];
-    if (v === null) { if (S[tb][id]) { delete S[tb][id]; DIRTY[tb].add(id); n++; } return; }
-    const x = CL[tb](v); if (!x || x.id !== id) return;
+    if (v === null) { if (S[tb][id] && !S[tb][id].deleted) { S[tb][id] = { id, deleted: true, updated_at: Date.now() }; DIRTY[tb].add(id); n++; } return; }
+    const x = cleanTombe(v) || CL[tb](v); if (!x || x.id !== id) return;
     const loc = S[tb][id]; if (!loc || (x.updated_at || 0) >= (loc.updated_at || 0)) { S[tb][id] = x; DIRTY[tb].add(id); n++; }
   });
   const m = w.meta ? parseStore(Object.assign({ v: 3 }, w.meta)) : null;
@@ -582,11 +586,8 @@ function parseStore(raw) {
   const o = blank(); o.created = num(d.created) || Date.now(); o.lastExport = num(d.lastExport);
   if (d.profile) o.profile = cleanProfile(d.profile);
   if (d.pin && /^[0-9a-f]{64}$/.test(d.pin.hash)) o.pin = { salt: str(d.pin.salt, 40), hash: d.pin.hash };
-  Object.values(d.activities || {}).forEach(r => { const x = cleanAct(r); if (x) o.activities[x.id] = x; });
-  Object.values(d.expenses || {}).forEach(r => { const x = cleanExp(r); if (x) o.expenses[x.id] = x; });
-  Object.values(d.goals || {}).forEach(r => { const x = cleanGoal(r); if (x) o.goals[x.id] = x; });
-  Object.values(d.reminders || {}).forEach(r => { const x = cleanRem(r); if (x) o.reminders[x.id] = x; });
-  Object.values(d.plans || {}).forEach(r => { const x = cleanPlan(r); if (x) o.plans[x.id] = x; });
+  const CL = { activities: cleanAct, expenses: cleanExp, goals: cleanGoal, reminders: cleanRem, plans: cleanPlan };
+  TABLES.forEach(t => Object.values(d[t] || {}).forEach(r => { const x = cleanTombe(r) || CL[t](r); if (!x) return; const p = o[t][x.id]; if (!p || x.updated_at >= p.updated_at) o[t][x.id] = x; }));
   o.mesActs = cleanMesActs(d.mesActs); o.budgets = cleanBudgets(d.budgets);
   if (d.alertes && typeof d.alertes === 'object') o.alertes = { limite: d.alertes.limite !== false, soir: !!d.alertes.soir, soirH: Math.max(0, Math.min(23, Math.round(num(d.alertes.soirH)) || 21)), soirM: Math.max(0, Math.min(59, Math.round(num(d.alertes.soirM)))),
     relance: d.alertes.relance !== false, relMin: [15, 30, 45, 60, 90, 120].includes(+d.alertes.relMin) ? +d.alertes.relMin : 30, relSon: d.alertes.relSon === 'bip' ? 'bip' : 'sonnerie', relDeb: Math.max(0, Math.min(12, Math.round(num(d.alertes.relDeb == null ? 7 : d.alertes.relDeb)))), relFin: Math.max(13, Math.min(24, Math.round(num(d.alertes.relFin == null ? 22 : d.alertes.relFin)))), longue: d.alertes.longue !== false };
@@ -598,7 +599,9 @@ function cleanMesActs(L) {
     .filter(a => a && !vus.has(a.id) && vus.add(a.id)).slice(0, MES_ACTS_MAX);
 }
 function cleanBudgets(b) { const o = {}; if (b && typeof b === 'object') Object.keys(b).forEach(k => { const v = Math.round(num(b[k])); if (DEP_IDS.has(k) && v > 0 && v <= 50000000) o[k] = v; }); return o; }
-const meta = r => ({ deleted: !!r.deleted, updated_at: num(r.updated_at) });
+const meta = r => ({ deleted: false, updated_at: num(r.updated_at) });
+const TOMBE_JOURS = 400;
+function cleanTombe(r) { if (!r || !r.deleted || !r.id) return null; const u = num(r.updated_at); if (!(u > 0) || Date.now() - u > TOMBE_JOURS * 864e5) return null; return { id: str(r.id, 40), deleted: true, updated_at: u }; }
 function cleanAct(r) { if (!r || !r.id || !CAT_IDS.has(r.cat) || !(num(r.started_at) > 0)) return null; const e = r.ended_at == null ? null : num(r.ended_at); if (e != null && e <= num(r.started_at)) return null; const x = Object.assign({ id: str(r.id, 40), cat: r.cat, started_at: num(r.started_at), ended_at: e, note: str(r.note, 80) }, meta(r)); if (ACT_ID.test(String(r.act || ''))) x.act = r.act; return x; }
 function cleanExp(r) {
   if (!r) return null; const rev = r.type === 'rev';
@@ -641,8 +644,11 @@ function index() {
   return IDX;
 }
 const actsJour = d => index().get(d) || [];
-/* une ligne supprimée disparaît vraiment (pas d'historique inutile qui gonfle la base) */
-function put(t, r) { r.updated_at = Date.now(); if (r.deleted) delete S[t][r.id]; else S[t][r.id] = r; DIRTY[t].add(r.id); if (t === 'activities') invalider(); }
+/* 4.9 : une ligne supprimée laisse une MARQUE (id + date, sans aucun contenu). Ainsi une vieille
+   sauvegarde restaurée, ou plus tard la synchronisation, ne fait pas réapparaître ce qui a été effacé.
+   Les marques de plus de 400 jours sont oubliées à la lecture (la base ne grossit pas). */
+const tombe = r => ({ id: r.id, deleted: true, updated_at: r.updated_at });
+function put(t, r) { r.updated_at = Math.max(Date.now(), (S[t][r.id] && S[t][r.id].updated_at || 0) + 1); S[t][r.id] = r.deleted ? tombe(r) : r; DIRTY[t].add(r.id); if (t === 'activities') invalider(); }
 function del(t, id) { const r = S[t][id]; if (r) { r.deleted = true; put(t, r); } }
 function commit() { const r = saveLocal(); if (window.planifierLimite) planifierLimite(); if (window.planifierRelance) planifierRelance(); return r; }
 
@@ -771,8 +777,58 @@ var MPL = (function () {
     verify: verify, MAXDAY: 8191, verifyReset: verifyReset, randomChars: randomChars
   };
 })();
-const _K = [189,84,232,61,81,18,191,129,204,201,132,237,39,244,142,50,8,237,117,113,104,197,16,255,2,199,104,25,52,12,230,37], _M = [18,58,217,52,120,90,252,149,193,70,163,166,7,80,199,130,98,28,166,208,116,231,87,138,150,11,11,34,115,62,126,13];
-const CLE = () => _K.map((b, i) => b ^ _M[i]);
+/* ---------------------------------------------------------------------
+   LICENCES 4.9 : codes signés Ed25519 (vérifiés avec TweetNaCl).
+   L'application ne contient que la CLÉ PUBLIQUE de l'éditeur : elle peut
+   vérifier un code, jamais en fabriquer un. La clé privée reste chez
+   l'éditeur (générateur hors ligne). Format d'un code (125 caractères) :
+   « M24 » + base32 de 76 octets = 12 octets de contenu + 64 de signature.
+   Contenu : [0] version 1 · [1] sorte (1 lié à l'appareil, 2 code de vente)
+             [2..5] n° de série · [6..7] jours : appareil = jour d'échéance,
+             vente = durée à partir de l'activation (0 = à vie)
+             [8..11] empreinte de l'identifiant de l'appareil (sorte 1).
+   Le message signé est « M24LIC1 » suivi du contenu (séparation de domaine).
+   --------------------------------------------------------------------- */
+const CLE_PUBLIQUE = '6f63804f8c2d8f6beb55ae8d4cd796739a7acb0fe51c619bbda9d90fdd1b2259';
+var LIC = (function () {
+  'use strict';
+  var A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', LONGUEUR = 125, TAG = [77, 50, 52, 76, 73, 67, 49];   // « M24LIC1 »
+  var cache = new Map(), pub = null;
+  function cle() {
+    if (pub) return pub;
+    if (!/^[0-9a-f]{64}$/.test(CLE_PUBLIQUE)) return null;
+    pub = new Uint8Array(32); for (var i = 0; i < 32; i++) pub[i] = parseInt(CLE_PUBLIQUE.substr(i * 2, 2), 16);
+    return pub;
+  }
+  function deB32(s) {
+    var out = [], acc = 0, bits = 0;
+    for (var i = 0; i < s.length; i++) { var v = A.indexOf(s[i]); if (v < 0) return null; acc = (acc << 5) | v; bits += 5; if (bits >= 8) { bits -= 8; out.push((acc >>> bits) & 255); acc &= (1 << bits) - 1; } }
+    return acc === 0 ? out : null;   // bits de remplissage nuls : une seule écriture possible par code
+  }
+  function empreinte(dev) { return MPL.sha256(MPL.utf8('M24DEV|' + MPL.norm(dev))).slice(0, 4); }
+  /* code normalisé (MPL.norm) -> { sorte, serie, jours, dev } ou null */
+  function verifier(n) {
+    if (typeof n !== 'string' || n.length !== LONGUEUR || n.slice(0, 3) !== 'M24') return null;
+    if (cache.has(n)) return cache.get(n);
+    var r = null;
+    try {
+      var b = deB32(n.slice(3)), k = cle();
+      if (b && b.length === 76 && k && window.nacl && b[0] === 1 && (b[1] === 1 || b[1] === 2)) {
+        var contenu = b.slice(0, 12), msg = new Uint8Array(TAG.concat(contenu));
+        if (nacl.sign.detached.verify(msg, new Uint8Array(b.slice(12)), k)) {
+          r = { sorte: b[1], serie: ((b[2] << 24) >>> 0) + (b[3] << 16) + (b[4] << 8) + b[5], jours: (b[6] << 8) + b[7], dev: contenu.slice(8, 12) };
+          if (r.sorte === 2 && (r.dev[0] | r.dev[1] | r.dev[2] | r.dev[3])) r = null;
+        }
+      }
+    } catch (e) { r = null; }
+    cache.set(n, r); return r;
+  }
+  /* un code de sorte 1 n'ouvre que l'appareil dont il porte l'empreinte */
+  function lie(v, dev) { if (!v || v.sorte !== 1 || !MPL.validDevice(dev)) return false; var e = empreinte(dev); return e[0] === v.dev[0] && e[1] === v.dev[1] && e[2] === v.dev[2] && e[3] === v.dev[3]; }
+  /* codes de la 4.8 (12 caractères, ou 16 commençant par V) */
+  function ancienFormat(n) { return typeof n === 'string' && (n.length === 12 || (n.length === 16 && n[0] === 'V')); }
+  return { verifier: verifier, lie: lie, ancienFormat: ancienFormat, LONGUEUR: LONGUEUR, pret: function () { return !!cle(); } };
+})();
 function appareil() { let d = lsGet('m24_dev'); if (!d || !MPL.validDevice(d)) { d = MPL.newDeviceId(); lsSet('m24_dev', d); ecrireCompte(); } return d; }
 function lireEssai() { try { const e = JSON.parse(lsGet('m24_essai') || 'null'); if (e && e.debut > 0) return e; } catch (x) { } return null; }
 function demarrerEssai() { if (!lireEssai()) { lsSet('m24_essai', JSON.stringify({ debut: Date.now(), vu: Date.now(), mois: ESSAI_MOIS })); ecrireCompte(); } }
@@ -783,52 +839,64 @@ const dureeEssaiTxt = e => moisEssai(e) === 1 ? '1 mois' : moisEssai(e) + ' mois
    vider l'un ne remet pas l'essai à zéro et ne fait pas perdre la licence */
 /* codes de vente déjà activés sur ce téléphone (série → jour de 1re activation) : ressaisir un code ne relance pas sa durée */
 function lireVV() { try { const o = JSON.parse(lsGet('m24_vv') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (x) { return {}; } }
-function fusionVV(o) { const v = lireVV(); let ch = false; if (o && typeof o === 'object') Object.keys(o).forEach(k => { const j = Math.round(num(o[k])); if (/^\d{1,7}$/.test(k) && j > 0 && (!v[k] || j < v[k])) { v[k] = j; ch = true; } }); if (ch) lsSet('m24_vv', JSON.stringify(v)); return v; }
-async function ecrireCompte() { try { if (!(await ouvrirBase())) return; const t = DB.transaction('meta', 'readwrite'); t.objectStore('meta').put({ essai: lireEssai(), lic: lireLic(), dev: lsGet('m24_dev'), vv: lireVV() }, '_compte'); await txDone(t); } catch (e) { } }
+function fusionVV(o) { const v = lireVV(); let ch = false; if (o && typeof o === 'object') Object.keys(o).forEach(k => { const j = Math.round(num(o[k])); if (/^n?\d{1,10}$/.test(k) && j > 0 && (!v[k] || j < v[k])) { v[k] = j; ch = true; } }); if (ch) lsSet('m24_vv', JSON.stringify(v)); return v; }
+async function ecrireCompte() { try { if (!(await ouvrirBase())) return; const t = DB.transaction('meta', 'readwrite'); t.objectStore('meta').put({ essai: lireEssai(), lic: lireLic(), dev: lsGet('m24_dev'), vv: lireVV(), g49: lireG49() }, '_compte'); await txDone(t); } catch (e) { } }
 async function synchroCompte() {
   try {
-    if (!(await ouvrirBase())) return;
-    const c = await req(DB.transaction('meta').objectStore('meta').get('_compte'));
+    const c = (await ouvrirBase()) ? await req(DB.transaction('meta').objectStore('meta').get('_compte')) : null;
     if (c) {
       const e = lireEssai(); if (c.essai && c.essai.debut > 0 && (!e || c.essai.debut < e.debut)) lsSet('m24_essai', JSON.stringify({ debut: c.essai.debut, vu: Math.max(c.essai.vu || 0, e ? e.vu || 0 : 0), mois: moisEssai(c.essai) }));
       if (!lsGet('m24_dev') && c.dev && MPL.validDevice(c.dev)) lsSet('m24_dev', c.dev);
       if (!lireLic() && c.lic && c.lic.code) lsSet('m24_lic', JSON.stringify(c.lic));
       fusionVV(c.vv);
+      if (!lireG49() && c.g49 && c.g49.v === 1) lsSet('m24_g49', JSON.stringify(c.g49));
     }
-    await ecrireCompte();
   } catch (e) { }
+  migrer49();
+  await ecrireCompte();
 }
 function maintenant() { const e = lireEssai(), t = Date.now(); if (e) { if (t > (e.vu || 0)) { e.vu = t; lsSet('m24_essai', JSON.stringify(e)); } return Math.max(t, e.vu || 0); } return t; }
 /* ---------------------------------------------------------------------
-   Codes de VENTE (Chariow, revendeurs) : 16 caractères commençant par V,
-   signés, non liés à un appareil ; la durée démarre à l'activation.
-   Un code qui circule publiquement est révoqué dans la version suivante.
+   Reprise des licences de la 4.8 (codes HMAC, abandonnés en 4.9 car leur
+   clé était lisible dans l'application). Une licence déjà active sur ce
+   téléphone au premier lancement de la 4.9 est reconduite telle quelle ;
+   on lit seulement ses champs en clair (durée, échéance), sans clé : la
+   signature avait été vérifiée par la 4.8 au moment de l'activation.
+   Toute autre ancienne licence (sauvegarde, saisie) s'échange gratuitement
+   contre un code 4.9 auprès du support. Après FIN_RECONDUCTION, plus aucune
+   ancienne licence n'est reconduite.
    --------------------------------------------------------------------- */
-/* Codes de vente Mes 24H Chrono — partagé par l'application et le générateur.
-   Format : V + 5 caractères (n° de série sur 20 bits + durée sur 3 bits) + 10 de signature HMAC-SHA-256. */
-var VENTE = (function () {
-  var A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  function b32(bytes, n) { var out = '', acc = 0, bits = 0, i = 0; while (out.length < n) { if (bits < 5) { acc = (acc << 8) | (bytes[i++] || 0); bits += 8; } out += A[(acc >>> (bits - 5)) & 31]; bits -= 5; acc &= (1 << bits) - 1; } return out; }
-  function numTo(n, len) { var s = ''; for (var i = 0; i < len; i++) { s = A[n % 32] + s; n = Math.floor(n / 32); } return s; }
-  function toNum(s) { var n = 0; for (var i = 0; i < s.length; i++) { var v = A.indexOf(s[i]); if (v < 0) return -1; n = n * 32 + v; } return n; }
-  function sig(key, field) { return b32(MPL.hmac(key, MPL.utf8('M24V|' + field)), 10); }
-  function eq(a, b) { if (a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
-  function verify(key, code) {
-    var n = MPL.norm(code); if (n.length !== 16 || n[0] !== 'V') return { ok: false };
-    var f = toNum(n.slice(1, 6)); if (f < 8) return { ok: false };
-    var tier = f % 8, serial = Math.floor(f / 8); if (tier > 4) return { ok: false };
-    return eq(n.slice(6), sig(key, f)) ? { ok: true, serial: serial, tier: tier } : { ok: false };
-  }
-  return { verify: verify };
-})();
-
+const FIN_RECONDUCTION = MPL.dayNum(new Date(2027, 5, 30));   // 30/06/2027
+function b32num(s) { const A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; let n = 0; for (const c of s) { const v = A.indexOf(c); if (v < 0) return -1; n = n * 32 + v; } return n; }
+function lireG49() { try { const g = JSON.parse(lsGet('m24_g49') || 'null'); return g && g.v === 1 ? g : null; } catch (x) { return null; } }
+function ancienneLicence(l) {
+  const n = MPL.norm(l && l.code);
+  if (l.type === 'vente' && n.length === 16 && n[0] === 'V') { const f = b32num(n.slice(1, 6)); if (f < 8 || f % 8 > 4) return null; return { code: n, sorte: 'vente', serie: Math.floor(f / 8), dur: DUREES_VENTE[f % 8], jour: Math.round(num(l.jour)) || 0 }; }
+  if (!l.type && n.length === 12) { const f = b32num(n.slice(0, 3)); if (f < 0 || f >= 3 * 8192) return null; return { code: n, sorte: 'appareil', exp: f & 8191 }; }
+  return null;
+}
+/* une seule fois par téléphone, au premier lancement de la 4.9 */
+function migrer49() {
+  if (lireG49()) return;
+  const l = lireLic(), aujourd = MPL.dayNum(new Date());
+  const a = l && !LIC.verifier(MPL.norm(l.code)) && aujourd <= FIN_RECONDUCTION ? ancienneLicence(l) : null;
+  lsSet('m24_g49', JSON.stringify({ v: 1, at: Date.now(), lic: a }));
+}
 const REVOQUES = new Set([]);
 const DUREES_VENTE = [0, 31, 92, 183, 366];   // à vie, 1, 3, 6, 12 mois
 function lireLic() { try { const l = JSON.parse(lsGet('m24_lic') || 'null'); return l && l.code ? l : null; } catch (x) { return null; } }
 function etatLic(l, jourN) {
-  if (!l) return null;
-  if (l.type === 'vente') { const v = VENTE.verify(CLE(), l.code); if (!v.ok || REVOQUES.has(v.serial)) return null; const d = DUREES_VENTE[v.tier]; const exp = d ? (l.jour || jourN) + d - 1 : 0; return { ok: !exp || jourN <= exp, exp }; }
-  const v = MPL.verify(CLE(), appareil(), l.code, 'M24'); if (!v.ok) return null; return { ok: !v.exp || jourN <= v.exp, exp: v.exp };
+  if (!l || !l.code) return null;
+  const n = MPL.norm(l.code), v = LIC.verifier(n);
+  if (v) {
+    if (REVOQUES.has(v.serie)) return null;
+    if (v.sorte === 1) return LIC.lie(v, appareil()) ? { ok: !v.jours || jourN <= v.jours, exp: v.jours } : null;
+    const exp = v.jours ? (l.jour || jourN) + v.jours - 1 : 0; return { ok: !exp || jourN <= exp, exp };
+  }
+  /* ancien format : uniquement la licence reconduite sur CE téléphone au passage à la 4.9 */
+  const g = lireG49(), a = g && g.lic; if (!a || a.code !== n) return null;
+  if (a.sorte === 'vente') { const exp = a.dur ? (a.jour || l.jour || jourN) + a.dur - 1 : 0; return { ok: !exp || jourN <= exp, exp }; }
+  return { ok: !a.exp || jourN <= a.exp, exp: a.exp };
 }
 function acces() {
   if (MODE === 'demo') return { ok: true, type: 'demo' };
@@ -840,26 +908,33 @@ function acces() {
 }
 function activer(code) {
   const n = MPL.norm(code), jourN = MPL.dayNum(new Date(maintenant()));
-  if (n.length === 16 && n[0] === 'V') {
-    const w = VENTE.verify(CLE(), n);
-    if (!w.ok) return 'Code de vente refusé : vérifiez chaque caractère.';
-    if (REVOQUES.has(w.serial)) return 'Ce code a été désactivé (partagé publiquement). Contactez le support.';
-    const vv = lireVV(), jour = vv[w.serial] ? Math.min(vv[w.serial], jourN) : jourN; vv[w.serial] = jour; lsSet('m24_vv', JSON.stringify(vv));
-    const d = DUREES_VENTE[w.tier]; if (d && jourN > jour + d - 1) { ecrireCompte(); return 'Ce code a déjà été utilisé sur ce téléphone et sa durée est terminée. Choisissez une formule pour continuer.'; }
-    lsSet('m24_lic', JSON.stringify({ type: 'vente', code: MPL.group(n), jour, at: Date.now() })); lsDel('m24_transfert'); ecrireCompte(); return '';
+  if (!n) return 'Collez le code reçu sur WhatsApp.';
+  if (!LIC.pret()) return 'Activation indisponible dans cette version. Contactez le support.';
+  const v = LIC.verifier(n);
+  if (!v) {
+    if (LIC.ancienFormat(n)) return 'Ce code est d’un ancien format, remplacé par un code plus sûr depuis la version 4.9. Nous vous envoyons gratuitement votre nouveau code.';
+    if (n.slice(0, 3) === 'M24' && n.length < LIC.LONGUEUR) return 'Le code est incomplet : copiez tout le message du code, sans rien couper.';
+    return 'Code refusé : copiez-le en entier depuis WhatsApp, sans rien modifier.';
   }
-  const v = MPL.verify(CLE(), appareil(), code, 'M24');
-  if (!v.ok) return MPL.norm(code).length !== 12 ? 'Le code contient 12 caractères (par exemple 0KWF-75GJ-2PP1).' : 'Code refusé : il a été créé pour un autre appareil. Envoyez exactement l’identifiant affiché ici.';
-  if (v.exp && MPL.dayNum(new Date(maintenant())) > v.exp) return 'Ce code a expiré le ' + MPL.dayLabel(v.exp) + '.';
-  lsSet('m24_lic', JSON.stringify({ code: MPL.group(MPL.norm(code)), at: Date.now() })); lsDel('m24_transfert'); ecrireCompte(); return '';
+  if (REVOQUES.has(v.serie)) return 'Ce code a été désactivé (partagé publiquement). Contactez le support.';
+  if (v.sorte === 1) {
+    if (!LIC.lie(v, appareil())) return 'Ce code a été créé pour un autre appareil. Envoyez exactement l’identifiant affiché ici.';
+    if (v.jours && jourN > v.jours) return 'Ce code a expiré le ' + MPL.dayLabel(v.jours) + '.';
+    lsSet('m24_lic', JSON.stringify({ code: n, at: Date.now() }));
+  } else {
+    /* code de vente : la durée part du premier jour d'activation sur ce téléphone (ressaisir ne la relance pas) */
+    const k = 'n' + v.serie, vv = lireVV(), jour = vv[k] ? Math.min(vv[k], jourN) : jourN; vv[k] = jour; lsSet('m24_vv', JSON.stringify(vv));
+    if (v.jours && jourN > jour + v.jours - 1) { ecrireCompte(); return 'Ce code a déjà été utilisé sur ce téléphone et sa durée est terminée. Choisissez une formule pour continuer.'; }
+    lsSet('m24_lic', JSON.stringify({ type: 'vente', code: n, jour, at: Date.now() }));
+  }
+  lsDel('m24_transfert'); ecrireCompte(); return '';
 }
 /* toute saisie passe par ici : après l'essai, on peut toujours consulter, sauvegarder et effacer */
 function peutEcrire() { if (acces().ok) return true; finEssai(); return false; }
 /* formules payantes : l'année est mise en avant (la plus avantageuse pour l'utilisateur comme pour l'éditeur) */
 const OFFRES = [
   { id: 'mois', n: 'Mois', p: 200, u: '/ mois', d: 'Pour essayer' },
-  { id: 'an', n: 'Année', p: 1500, u: '/ an', d: '125 F par mois · 5 mois offerts', top: true },
-  { id: 'vie', n: 'À vie', p: 5000, u: 'une fois', d: 'Payez une fois, c’est à vous' }];
+  { id: 'an', n: 'Année', p: 1100, u: '/ an', d: '92 F par mois · 1 300 F d’économie', top: true }];
 const OFFRE_DEF = 'an';
 function htmlOffres(choix) {
   return '<div class="offres" role="radiogroup" aria-label="Choisir une formule">' + OFFRES.map(o => '<button type="button" class="offre-c' + (o.top ? ' top' : '') + '" role="radio" data-offre="' + o.id + '" aria-checked="' + (o.id === choix) + '">' +
@@ -885,11 +960,11 @@ function finEssai() {
     '<a class="btn" id="lWa" href="#" target="_blank" rel="noopener" style="margin:14px 0 6px">Payer et recevoir mon code</a>' +
     '<p class="petit doux" style="margin-bottom:16px;text-align:center">Paiement par Wave ou Orange Money sur WhatsApp. Votre code arrive au même endroit.</p>' +
     '<div class="bloc" style="text-align:center;margin-bottom:14px"><div class="petit doux">Identifiant de cet appareil</div><div class="chiffre" style="font:800 1.6rem var(--f-titre);letter-spacing:.08em" id="devId">' + esc(dev) + '</div></div>' +
-    '<div class="champ"><label for="lCode">Code d’activation</label><input class="in chiffre" id="lCode" maxlength="22" autocomplete="off" spellcheck="false" placeholder="Code reçu" style="text-transform:uppercase;letter-spacing:.08em"></div><p class="erreur" id="lE" role="alert"></p>',
+    '<div class="champ"><label for="lCode">Code d’activation</label><textarea class="in chiffre code-lic" id="lCode" rows="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Appuyez longuement ici puis « Coller » le code reçu sur WhatsApp"></textarea></div><p class="erreur" id="lE" role="alert"></p><div id="lAnc"></div>',
     '<button class="btn second" data-fermer>Plus tard</button><button class="btn" id="lOk">Activer</button>');
   brancherOffres($('#feuille'));
-  const tr = lireTransfert(); if (tr && !lic) { const p = document.createElement('a'); p.className = 'btn second'; p.style.margin = '0 0 12px'; p.href = lienTransfert(tr); p.target = '_blank'; p.rel = 'noopener'; p.textContent = 'J’avais une licence sur mon ancien téléphone'; const x = $('#lWa'); if (x) x.parentNode.insertBefore(p, x); }
-  $('#lOk').onclick = () => { const e = activer($('#lCode').value); if (e) return $('#lE').textContent = e; lsDel('m24_transfert'); fermer(); toast('Merci ! ' + APP + ' est activé.'); aller(VUE, true); };
+  const tr = lireTransfert(); if (tr && !lic) { const p = document.createElement('a'); p.className = 'btn second'; p.style.margin = '0 0 12px'; p.href = lienTransfert(tr); p.target = '_blank'; p.rel = 'noopener'; p.textContent = tr.ancienFormat ? 'Échanger mon ancien code (gratuit)' : 'J’avais une licence sur mon ancien téléphone'; const x = $('#lWa'); if (x) x.parentNode.insertBefore(p, x); }
+  $('#lOk').onclick = () => { const v = $('#lCode').value, e = activer(v); if (e) { $('#lE').textContent = e; $('#lAnc').innerHTML = LIC.ancienFormat(MPL.norm(v)) ? '<a class="btn second" style="margin:4px 0 8px" href="' + esc(lienEchange(MPL.norm(v))) + '" target="_blank" rel="noopener">Recevoir mon nouveau code (gratuit)</a>' : ''; return; } lsDel('m24_transfert'); fermer(); toast('Merci ! ' + APP + ' est activé.'); aller(VUE, true); };
 }
 function puceEssai() {
   const a = acces();
@@ -1317,7 +1392,7 @@ function vAujourdhui() {
     if (!peutEcrire()) return; const c = demarrer(id), d = actDef(id); vAujourdhui(); if (!d) return;
     if (!c) return toast(court(d.n) + ' est déjà en cours.');
     toast(msgChangement(c, d), '', { n: 'Annuler', f: () => { annulerChangement(c); vAujourdhui(); toast('C’est annulé, rien n’a changé.'); } });
-    if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) { }
+    /* 4.8 : la vibration est donnée par le module du choix d'activité (motifs + réglage) */
   };
   $$('[data-q]').forEach(b => b.onclick = () => lancerAct(b.dataset.q));
   lierPlanningJour(lancerAct);
@@ -1675,7 +1750,7 @@ function vReglages() {
   const demo = MODE === 'demo', th = lsGet('m24_theme') || 'auto', ta = lsGet('m24_taille') || 'normal';
   const choix = (id, val, opts) => '<div class="choix-ligne" id="' + id + '" role="group">' + opts.map(o => '<button type="button" data-val="' + o[0] + '" aria-pressed="' + (val === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
   $('#main').innerHTML = retour() + '<div class="section"><h2>Réglages</h2></div><div class="deux"><div class="fixe">' +
-    '<section class="bloc"><h3>Affichage</h3><span class="etiquette">Taille du texte</span>' + choix('rTa', ta, [['normal', 'Normal'], ['grand', 'Grand'], ['tres', 'Très grand']]) + '<span class="etiquette" style="margin-top:16px">Couleurs</span>' + choix('rTh', th, [['auto', 'Automatique'], ['jour', 'Clair'], ['nuit', 'Sombre']]) + '</section>' +
+    '<section class="bloc"><h3>Affichage</h3><span class="etiquette">Taille du texte</span>' + choix('rTa', ta, [['normal', 'Normal'], ['grand', 'Grand'], ['tres', 'Très grand']]) + '<span class="etiquette" style="margin-top:16px">Couleurs</span>' + choix('rTh', th, [['auto', 'Automatique'], ['jour', 'Clair'], ['nuit', 'Sombre']]) + '<div class="ligne" style="margin-top:14px"><span style="flex:1"><b>Vibrations</b><br><span class="petit doux">Une vibration différente quand vous démarrez, changez ou arrêtez une activité.</span></span><label class="interrupteur"><input type="checkbox" id="rVib"' + (lsGet('m24_vibre') === 'non' ? '' : ' checked') + ' aria-label="Vibrations"><i></i></label></div></section>' +
     '<section class="bloc"><h3>Mon profil</h3><div class="champ"><label for="rP">Prénom</label><input class="in" id="rP" maxlength="30" value="' + esc(S.profile.prenom) + '"></div><div class="champ"><label for="rT">Profil</label><select class="in" id="rT">' + Object.keys(PROFILS).map(k => '<option value="' + k + '"' + (S.profile.profil === k ? ' selected' : '') + '>' + PROFILS[k][0] + '</option>').join('') + '</select></div><button class="btn second" id="rPOk">Enregistrer</button></section>' +
     '<section class="bloc"><h3>Code de verrouillage</h3><p class="doux" style="margin-bottom:12px">' + (S.pin ? 'Un code à 4 chiffres protège l’ouverture sur cet appareil.' : 'Aucun code : toute personne qui prend ce téléphone peut ouvrir l’application.') + '</p><button class="btn second" id="rPin">' + (S.pin ? 'Changer ou retirer le code' : 'Créer un code') + '</button></section></div>' +
     '<div><section class="bloc"><h3>Mes données</h3><p class="doux" style="margin-bottom:12px">Vos données sont seulement sur cet appareil. ' + (S.lastExport ? 'Dernière sauvegarde : ' + esc(dLabel(S.lastExport)) + '.' : '<b>Aucune sauvegarde pour l’instant.</b>') + ' Envoyez le fichier de sauvegarde sur WhatsApp (à vous-même) ou Google Drive.</p>' +
@@ -1687,6 +1762,7 @@ function vReglages() {
   bindRetour();
   $$('#rTa [data-val]').forEach(b => b.onclick = () => { lsSet('m24_taille', b.dataset.val); appliquerTheme(); aller('reglages', true); });
   $$('#rTh [data-val]').forEach(b => b.onclick = () => { lsSet('m24_theme', b.dataset.val); appliquerTheme(); aller('reglages', true); });
+  $('#rVib').onchange = e => { lsSet('m24_vibre', e.target.checked ? 'oui' : 'non'); toast(e.target.checked ? 'Vibrations activées' : 'Vibrations coupées'); if (e.target.checked && navigator.vibrate) try { navigator.vibrate(18); } catch (x) { } };
   $('#rPOk').onclick = () => { const p = $('#rP').value.trim(); if (p.length < 2) return toast('Prénom trop court', 'err'); S.profile.prenom = p; S.profile.profil = $('#rT').value; commit(); toast('Profil enregistré'); aller('reglages', true); };
   $$('[data-cl]').forEach(s => s.onchange = () => { S.profile.classes = Object.assign({}, S.profile.classes, { [s.dataset.cl]: s.value }); commit(); toast('Classement enregistré'); });
   $('#rPin').onclick = formPin; $('#rConf').onclick = confidentialite; $('#rExp').onclick = exporter; $('#rMa').onclick = () => aller('mesacts');
@@ -1709,7 +1785,7 @@ function vAide() {
   bindRetour();
 }
 function exporter() {
-  const d = { format: 'mes24hchrono', version: 2, app: APP_VERSION, exporte_le: new Date().toISOString(), donnees: { v: 3, created: S.created, profile: S.profile, activities: S.activities, expenses: S.expenses, goals: S.goals, reminders: S.reminders, plans: S.plans, alertes: S.alertes, mesActs: S.mesActs, budgets: S.budgets },
+  const d = { format: 'mes24hchrono', version: 3, app: APP_VERSION, exporte_le: new Date().toISOString(), donnees: { v: 3, created: S.created, profile: S.profile, activities: S.activities, expenses: S.expenses, goals: S.goals, reminders: S.reminders, plans: S.plans, alertes: S.alertes, mesActs: S.mesActs, budgets: S.budgets },
     compte: MODE === 'moi' ? { essai: lireEssai(), lic: lireLic(), dev: appareil(), vv: lireVV() } : null };
   const nom = 'mes-24h-chrono-sauvegarde-' + toDateInput(Date.now()) + '.json';
   if (NATIF) { partagerFichier(nom, JSON.stringify(d)).then(ok => { if (ok) { S.lastExport = Date.now(); saveLocal(); toast('Sauvegarde prête : envoyez-la sur WhatsApp ou Drive'); if (VUE === 'reglages') aller('reglages', true); } }); return; }
@@ -1726,20 +1802,29 @@ function reprendreCompte(c) {
   fusionVV(c.vv);
   const jourN = MPL.dayNum(new Date(maintenant())), ici = etatLic(lireLic(), jourN), l = c.lic;
   if (!(ici && ici.ok) && l && l.code) {
-    if (l.type === 'vente') {
-      /* code de vente : il garde sa date de départ d'origine (jamais dans le futur) */
-      const w = VENTE.verify(CLE(), l.code);
-      if (w.ok && !REVOQUES.has(w.serial)) { const vv = fusionVV({ [w.serial]: Math.min(Math.round(num(l.jour)) || jourN, jourN) }); lsSet('m24_lic', JSON.stringify({ type: 'vente', code: MPL.group(MPL.norm(l.code)), jour: vv[w.serial], at: num(l.at) || Date.now() })); }
-    } else if (MPL.verify(CLE(), appareil(), l.code, 'M24').ok) lsSet('m24_lic', JSON.stringify({ code: MPL.group(MPL.norm(l.code)), at: num(l.at) || Date.now() }));   // même téléphone
-    else if (c.dev && MPL.validDevice(c.dev) && c.dev !== appareil()) lsSet('m24_transfert', JSON.stringify({ ancien: c.dev, code: MPL.group(MPL.norm(l.code)), at: Date.now() }));   // autre téléphone : transfert à demander
+    const n = MPL.norm(l.code), v = LIC.verifier(n);
+    if (v && !REVOQUES.has(v.serie)) {
+      if (v.sorte === 2) {
+        /* code de vente : il garde sa date de départ d'origine (jamais dans le futur) */
+        const k = 'n' + v.serie, vv = fusionVV({ [k]: Math.min(Math.round(num(l.jour)) || jourN, jourN) });
+        lsSet('m24_lic', JSON.stringify({ type: 'vente', code: n, jour: vv[k], at: num(l.at) || Date.now() }));
+      } else if (LIC.lie(v, appareil())) lsSet('m24_lic', JSON.stringify({ code: n, at: num(l.at) || Date.now() }));   // même téléphone
+      else if (c.dev && MPL.validDevice(c.dev) && c.dev !== appareil()) lsSet('m24_transfert', JSON.stringify({ ancien: c.dev, code: MPL.group(n), at: Date.now() }));   // autre téléphone : transfert à demander
+    } else if (!v && LIC.ancienFormat(n)) {
+      /* licence 4.8 venue d'une sauvegarde : échange gratuit contre un code 4.9 */
+      lsSet('m24_transfert', JSON.stringify({ ancien: c.dev && MPL.validDevice(c.dev) ? c.dev : appareil(), code: MPL.group(n), at: Date.now(), ancienFormat: true }));
+    }
   }
   ecrireCompte();
 }
 /* transfert de licence vers ce téléphone : l'éditeur vérifie l'ancien code et envoie un code gratuit pour le nouvel identifiant */
 function lireTransfert() { try { const t = JSON.parse(lsGet('m24_transfert') || 'null'); return t && MPL.validDevice(t.ancien) ? t : null; } catch (x) { return null; } }
-function lienTransfert(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour, je change de téléphone et je souhaite transférer ma licence ' + APP + '.\nAncien identifiant : ' + t.ancien + '\nCode de l’ancien téléphone : ' + t.code + '\nNouvel identifiant : ' + appareil()); }
+function lienEchange(code) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour, j’ai mis à jour ' + APP + ' (version ' + APP_VERSION + ') et je souhaite recevoir mon nouveau code d’activation.\nAncien code : ' + MPL.group(code) + '\nIdentifiant de mon appareil : ' + appareil()); }
+function lienTransfert(t) { if (t.ancienFormat) return lienEchange(MPL.norm(t.code)); return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour, je change de téléphone et je souhaite transférer ma licence ' + APP + '.\nAncien identifiant : ' + t.ancien + '\nCode de l’ancien téléphone : ' + t.code + '\nNouvel identifiant : ' + appareil()); }
 function proposerTransfert() {
   const t = lireTransfert(); if (!t || acces().type === 'licence') return;
+  if (t.ancienFormat) return feuille('Votre nouveau code d’activation', '<p style="margin-bottom:12px">Vos données sont bien récupérées. Votre licence utilise un <b>ancien format de code</b>, remplacé par un code plus sûr depuis la version 4.9.</p><p style="margin-bottom:14px">Envoyez-nous le message ci-dessous : vous recevez <b>gratuitement</b> votre nouveau code, à coller dans Activer.</p>',
+    '<button class="btn second" data-fermer>Plus tard</button><a class="btn" href="' + esc(lienTransfert(t)) + '" target="_blank" rel="noopener">Recevoir mon code</a>');
   feuille('Transférer votre licence', '<p style="margin-bottom:12px">Vos données sont bien récupérées. Votre licence, elle, est liée à votre <b>ancien téléphone</b> (identifiant <b class="chiffre">' + esc(t.ancien) + '</b>).</p><p style="margin-bottom:14px">Envoyez-nous le message ci-dessous : vous recevez <b>gratuitement</b> un code pour ce téléphone.</p>' +
     '<div class="bloc" style="text-align:center;margin-bottom:14px"><div class="petit doux">Nouvel identifiant</div><div class="chiffre" style="font:800 1.6rem var(--f-titre);letter-spacing:.08em">' + esc(appareil()) + '</div></div>',
     '<button class="btn second" data-fermer>Plus tard</button><a class="btn" id="trWa" href="' + esc(lienTransfert(t)) + '" target="_blank" rel="noopener">Demander mon code</a>');
@@ -1751,9 +1836,9 @@ function importer(f) {
     let j; try { j = JSON.parse(r.result); } catch (e) { return toast('Ce fichier n’est pas une sauvegarde valide.', 'err'); }
     if (!j || j.format !== 'mes24hchrono') return toast('Ce fichier n’est pas une sauvegarde de ' + APP + '.', 'err');
     const o = parseStore(j.donnees); if (!o || (!o.profile && !(S && S.profile))) return toast('Sauvegarde illisible ou abîmée.', 'err');
-    const n = Object.keys(o.activities).length + Object.keys(o.expenses).length;
-    confirmer('Restaurer la sauvegarde', 'Sauvegarde du ' + esc(dLabel(Date.parse(j.exporte_le) || Date.now())) + ' : <b>' + Object.keys(o.activities).length + ' activités</b> et <b>' + Object.keys(o.expenses).length + ' dépenses</b>. Elles seront ajoutées à celles de cet appareil (les doublons sont évités).', 'Restaurer', () => {
-      TABLES.forEach(t => Object.values(o[t]).forEach(x => { if (x.deleted) return; const loc = S[t][x.id]; if (!loc || (x.updated_at || 0) > (loc.updated_at || 0)) { S[t][x.id] = x; DIRTY[t].add(x.id); } })); invalider();
+    const nv = t => Object.values(o[t]).filter(x => !x.deleted).length, n = nv('activities') + nv('expenses');
+    confirmer('Restaurer la sauvegarde', 'Sauvegarde du ' + esc(dLabel(Date.parse(j.exporte_le) || Date.now())) + ' : <b>' + nv('activities') + ' activités</b> et <b>' + nv('expenses') + ' dépenses</b>. Elles seront ajoutées à celles de cet appareil (les doublons sont évités).', 'Restaurer', () => {
+      TABLES.forEach(t => Object.values(o[t]).forEach(x => { const loc = S[t][x.id]; if (x.deleted && !loc) return; if (!loc || (x.updated_at || 0) > (loc.updated_at || 0)) { S[t][x.id] = x; DIRTY[t].add(x.id); } })); invalider();
       if (o.profile && o.profile.prenom) S.profile = Object.assign({}, S.profile, { prenom: o.profile.prenom, profil: o.profile.profil, classes: o.profile.classes });
       const ids = new Set(mesActs().map(a => a.id)); S.mesActs = mesActs().concat(o.mesActs.filter(a => !ids.has(a.id))).slice(0, MES_ACTS_MAX);
       S.budgets = Object.assign({}, o.budgets, S.budgets);
@@ -2311,6 +2396,199 @@ async function demarrage() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S && S.profile && $('#main') && !$('#voile').classList.contains('ouvert')) { aller(VUE, true); if (!NATIF) setTimeout(verifierOuverture, 600); } });
 window.addEventListener('error', e => { try { console.error(e.error || e.message); toast('Une erreur est survenue. Vos données sont conservées.', 'err'); } catch (x) { } });
 demarrage();
+
+</script>
+<script>
+/* =====================================================================
+   4.8 — écran « Maintenant » : choix d'activité repensé
+   Se greffe sur l'index.html 4.7 SANS le modifier : on enveloppe vAujourdhui,
+   demarrer et arreter. Toute la logique métier d'origine est réutilisée
+   (le menu natif reste caché dans la page et reçoit le choix).
+   1. Un bouton de marque ouvre une feuille montante : recherche, domaines, tuiles.
+   2. Cadran vivant : arc en cours qui grandit, trotteuse des secondes, onde au départ/arrêt.
+   3. Vibrations distinctes au démarrage, au changement et à l'arrêt.
+   ===================================================================== */
+(() => {
+  'use strict';
+  const REDUIT = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const sansAccent = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  /* ---------- styles (mêmes jetons que l'application) ---------- */
+  const css = document.createElement('style');
+  css.textContent = `
+.ch-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 16px 10px 10px;border:0;border-radius:18px;background:var(--nuit);color:var(--sur-nuit);text-align:left;box-shadow:var(--ombre);transition:transform .12s}
+.ch-btn:active{transform:scale(.985)}
+:root[data-theme="nuit"] .ch-btn{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--chrono-vif)}
+.ch-btn .ch-pl{flex:0 0 48px;height:48px;border-radius:14px;background:var(--chrono-vif);color:#fff;display:grid;place-items:center}
+.ch-btn .ch-pl svg{width:24px;height:24px}
+.ch-btn .ch-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ch-btn .ch-tx b{font-family:var(--f-titre);font-weight:800;font-size:1.1rem;line-height:1.15}
+.ch-btn .ch-tx small{font-size:.8rem;opacity:.72}
+.ch-btn .ch-fl{flex:0 0 auto;width:22px;height:22px;opacity:.8}
+.ch-rech{position:relative;margin:2px 0 10px}
+.ch-rech svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--encre-3);pointer-events:none}
+.ch-rech input{padding-left:44px;border-radius:14px}
+.ch-rech input:focus{outline:none;border-color:var(--chrono)}
+.feuille.ch-f{padding-top:0}.feuille.ch-f .tete{padding-top:18px}
+.ch-puces{position:sticky;top:var(--ch-haut,76px);z-index:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:6px 18px 10px;background:var(--papier)}
+.ch-puces::-webkit-scrollbar{display:none}
+.ch-puces button{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ligne);background:var(--surface);font-weight:600;font-size:.86rem;white-space:nowrap}
+.ch-puces button[aria-current="true"]{background:var(--encre);border-color:var(--encre);color:var(--papier)}
+.ch-gr{scroll-margin-top:calc(var(--ch-haut,76px) + 60px);margin-bottom:16px}
+.ch-gr h4{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px;font-family:var(--f-titre);font-size:1rem;font-weight:800}
+.ch-gr h4 small{font:500 .78rem var(--f-texte);color:var(--encre-3)}
+.ch-gr .palette button{min-height:86px;animation:chEntre .28s cubic-bezier(.2,.8,.2,1) backwards}
+.ch-gr .palette button.ch-plus{border:2px dashed var(--ligne);background:transparent;box-shadow:none;color:var(--encre-2)}
+.ch-gr .palette button.ch-plus::before{display:none}
+.ch-gr .palette button.ch-plus .e{background:var(--surface-2);color:var(--chrono)}
+.ch-vide{padding:22px 4px;text-align:center}
+.ch-vide p{margin-bottom:12px}
+@keyframes chEntre{from{opacity:0;transform:translateY(8px)}}
+/* cadran vivant */
+.cadran .ch-sec{fill:none;stroke-width:3;stroke-linecap:round;opacity:.55}
+.cadran .ch-sec-fond{fill:none;stroke:var(--surface-2);stroke-width:3}
+.cadran .ch-pointe{transform-box:fill-box;transform-origin:center;animation:chRespire 2.4s ease-in-out infinite}
+.cadran .ch-onde{fill:none;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:chOnde .9s cubic-bezier(.2,.7,.3,1) forwards}
+.cadran .centre.ch-arrive>*{animation:chMonte .42s cubic-bezier(.2,.8,.2,1) backwards}
+.cadran .centre.ch-arrive>*:nth-child(2){animation-delay:.05s}.cadran .centre.ch-arrive>*:nth-child(3){animation-delay:.1s}
+.cadran .centre.ch-arrive>*:nth-child(4){animation-delay:.15s}.cadran .centre.ch-arrive>*:nth-child(5){animation-delay:.2s}
+@keyframes chRespire{0%,100%{opacity:.0;transform:scale(1)}50%{opacity:.32;transform:scale(1.7)}}
+@keyframes chOnde{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(4.2)}}
+@keyframes chMonte{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.ch-gr .palette button,.cadran .centre.ch-arrive>*{animation:none}.cadran .ch-pointe,.cadran .ch-onde{display:none}}
+`;
+  document.head.appendChild(css);
+
+  /* ---------- vibrations : un motif par geste ---------- */
+  const MOTIFS = { depart: [18, 60, 32], change: [12, 50, 12, 50, 28], arret: [55] };
+  const vibrer = k => { if (lsGet('m24_vibre') === 'non' || !navigator.vibrate) return; try { navigator.vibrate(MOTIFS[k]); } catch (e) { } };
+  let EVT = null; // 'depart' | 'change' | 'arret', posé par demarrer/arreter, consommé au rendu suivant
+
+  const demarrer0 = demarrer, arreter0 = arreter;
+  demarrer = function (aid) { const avant = running(), c = demarrer0(aid); if (c) EVT = avant ? 'change' : 'depart'; return c; };
+  arreter = function () { const f = arreter0(); if (f) EVT = 'arret'; return f; };
+
+  /* ---------- la feuille montante ---------- */
+  const IC_G = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 14v6M14 17h6"/></svg>';
+  const IC_H = '<svg class="ch-fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+  const IC_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  const NOM_COURT = { 'Études et savoir': 'Études', 'Sommeil et santé': 'Santé', 'Maison et famille': 'Maison', 'Amis et loisirs': 'Loisirs', 'Foi et moi': 'Foi et moi' };
+
+  function sections(r) {
+    const vus = new Set(), S0 = [];
+    const rec = raccourcis().filter(Boolean); rec.forEach(d => vus.add(d.id));
+    if (rec.length) S0.push({ id: 'recents', n: 'Récents', court: 'Récents', L: rec });
+    GROUPES.forEach((g, i) => S0.push({ id: 'g' + i, n: g.n, court: NOM_COURT[g.n] || g.n, L: g.L }));
+    S0.push({ id: 'miennes', n: 'Mes activités', court: 'Mes activités', L: mesActs(), plus: true });
+    return S0;
+  }
+  const tuile = (d, r, i) => '<button style="--c:var(--c-' + d.cat + ');animation-delay:' + Math.min(i * 18, 260) + 'ms" data-ch="' + esc(d.id) + '" aria-pressed="' + enCours(r, d) + '">' + tuileIc(d) + esc(court(d.n)) + '</button>';
+
+  function ouvrirChoix(sel) {
+    const r = running(), S0 = sections(r);
+    const corps = '<div class="ch-rech">' + IC_R + '<label class="cache-txt" for="chQ">Chercher une activité</label><input class="in" id="chQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Chercher : marché, sieste, WhatsApp…"></div>' +
+      '<nav class="ch-puces" aria-label="Aller à un domaine">' + S0.map((s, i) => '<button type="button" data-vers="' + s.id + '"' + (i ? '' : ' aria-current="true"') + '>' + esc(s.court) + '</button>').join('') + '</nav>' +
+      '<div id="chListe">' + S0.map(s => '<section class="ch-gr" id="ch-' + s.id + '" aria-labelledby="chT-' + s.id + '"><h4 id="chT-' + s.id + '">' + esc(s.n) + (s.L.length ? ' <small>' + s.L.length + '</small>' : '') + '</h4><div class="palette">' +
+        s.L.map((d, i) => tuile(d, r, i)).join('') + (s.plus ? '<button class="ch-plus" data-ch="__ajout"><span class="e e-ic" aria-hidden="true">' + IC_G + '</span>Nouvelle activité</button>' : '') + '</div></section>').join('') + '</div>' +
+      '<div id="chRes" hidden></div>';
+    feuille(r ? 'Je passe à…' : 'Je suis en train de…', corps);
+    const F = $('#feuille'), Q = $('#chQ'), L = $('#chListe'), RES = $('#chRes'), PU = $('#feuille .ch-puces');
+    F.classList.add('ch-f'); F.style.setProperty('--ch-haut', $('#feuille .tete').offsetHeight + 'px');
+    const nettoyer = new MutationObserver(() => { if (!$('#chQ')) { F.classList.remove('ch-f'); F.style.removeProperty('--ch-haut'); nettoyer.disconnect(); } }); nettoyer.observe(F, { childList: true });
+    const choisir = id => {
+      fermer();
+      if (id === '__ajout') { const n = Q.value.trim(); sel.value = '__ajout'; sel.dispatchEvent(new Event('change')); if (n) setTimeout(() => { const m = $('#maN'); if (m) m.value = n.slice(0, 30); }, 80); return; }
+      sel.value = id; sel.dispatchEvent(new Event('change'));
+    };
+    F.addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) choisir(b.dataset.ch); });
+    $$('#feuille [data-vers]').forEach(b => b.onclick = () => { const t = $('#ch-' + b.dataset.vers); if (t) t.scrollIntoView({ behavior: REDUIT() ? 'auto' : 'smooth', block: 'start' }); });
+    /* la puce du domaine visible s'allume pendant le défilement */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const id = x.target.id.slice(3); $$('#feuille [data-vers]').forEach(b => { const on = b.dataset.vers === id; b.setAttribute('aria-current', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }); } }), { root: F, rootMargin: '-' + (F.querySelector('.tete').offsetHeight + 60) + 'px 0px -60% 0px' });
+      $$('#feuille .ch-gr').forEach(s => io.observe(s));
+    }
+    /* recherche : sans accents, sur le nom, le domaine et le groupe */
+    const tout = []; const deja = new Set();
+    GROUPES.forEach(g => g.L.forEach(d => { tout.push({ d, k: sansAccent(d.n + ' ' + cat(d.cat).n + ' ' + g.n) }); deja.add(d.id); }));
+    mesActs().forEach(d => { if (!deja.has(d.id)) tout.push({ d, k: sansAccent(d.n + ' ' + cat(d.cat).n + ' mes activites') }); });
+    Q.oninput = () => {
+      const q = sansAccent(Q.value.trim()), mots = q.split(/\s+/).filter(Boolean);
+      const vide = !mots.length; L.hidden = !vide; RES.hidden = vide; PU.style.display = vide ? '' : 'none';
+      if (vide) return;
+      const T = tout.filter(x => mots.every(m => x.k.includes(m))).map(x => x.d);
+      RES.innerHTML = T.length ? '<section class="ch-gr"><h4>' + T.length + ' résultat' + (T.length > 1 ? 's' : '') + '</h4><div class="palette">' + T.map((d, i) => tuile(d, r, i)).join('') + '</div></section>'
+        : '<div class="ch-vide"><p class="doux">Aucune activité ne s’appelle « ' + esc(Q.value.trim()) + ' ».</p><button class="btn second" data-ch="__ajout">+ L’ajouter à ma liste</button></div>';
+    };
+    Q.onkeydown = e => { if (e.key === 'Enter') { const p = RES.querySelector('[data-ch]'); if (p) { e.preventDefault(); choisir(p.dataset.ch); } } };
+  }
+
+  /* ---------- cadran vivant ---------- */
+  let VIF = null;
+  function animerCadran(d0, r, evt) {
+    cancelAnimationFrame(VIF);
+    const svg = $('#main .cadran svg'); if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg', R = 82, W = 26, ang = t => (t - d0) / DAY * 2 * Math.PI - Math.PI / 2;
+    const el = (n, a) => { const x = document.createElementNS(NS, n); for (const k in a) x.setAttribute(k, a[k]); return x; };
+    const aiguille = svg.querySelector('line[stroke="var(--chrono-vif)"]'), tete = aiguille && aiguille.nextElementSibling, avenir = svg.querySelector('path.avenir');
+    const pos = (t, rr) => { const a = ang(t); return [120 + rr * Math.cos(a), 120 + rr * Math.sin(a)]; };
+    let enC = null, sec = null, pointe = null;
+    if (r) {
+      /* l'arc en cours, posé par-dessus le cadran d'origine : il grandit en direct */
+      enC = el('path', { fill: 'none', stroke: 'var(--c-' + r.cat + ')', 'stroke-width': W });
+      if (avenir) avenir.after(enC); else svg.appendChild(enC);
+      /* trotteuse : un tour par minute, à l'intérieur de la piste */
+      svg.insertBefore(el('circle', { class: 'ch-sec-fond', cx: 120, cy: 120, r: 66.5 }), aiguille);
+      sec = el('path', { class: 'ch-sec', stroke: 'var(--c-' + r.cat + ')' }); svg.insertBefore(sec, aiguille);
+      if (tete) { pointe = el('circle', { class: 'ch-pointe', r: 6, fill: 'var(--chrono-vif)' }); svg.insertBefore(pointe, aiguille); }
+    }
+    if (evt && aiguille) {
+      const [x, y] = pos(Date.now(), 99), onde = el('circle', { class: 'ch-onde', cx: x.toFixed(1), cy: y.toFixed(1), r: 7, stroke: evt === 'arret' ? 'var(--encre-3)' : 'var(--c-' + (r ? r.cat : 'trajet') + ')' });
+      svg.appendChild(onde); setTimeout(() => onde.remove(), 1000);
+      const c = $('#main .cadran .centre'); if (c && !REDUIT()) c.classList.add('ch-arrive');
+    }
+    if (!r) return;
+    let derniere = -1;
+    const pas = () => {
+      const now = Date.now(), s0 = Math.max(d0, r.started_at);
+      if (!document.contains(svg) || !running() || running().id !== r.id) return;
+      /* l'arc et l'aiguille bougent de 0,25° par minute : on les recalcule toutes les 5 s, la trotteuse à chaque image */
+      if (now - derniere > 5000) {
+        derniere = now;
+        enC.setAttribute('d', now - s0 > 1000 ? arc(R, ang(s0), Math.max(ang(s0) + 0.004, ang(now) - 0.006)) : 'M0 0');
+        if (avenir) avenir.setAttribute('d', arc(R, ang(now), ang(addD(d0, 1)) - 0.0001));
+        if (aiguille && tete) {
+          const [x1, y1] = pos(now, 64), [x2, y2] = pos(now, 99);
+          aiguille.setAttribute('x1', x1.toFixed(1)); aiguille.setAttribute('y1', y1.toFixed(1)); aiguille.setAttribute('x2', x2.toFixed(1)); aiguille.setAttribute('y2', y2.toFixed(1));
+          tete.setAttribute('cx', x2.toFixed(1)); tete.setAttribute('cy', y2.toFixed(1));
+          if (pointe) { pointe.setAttribute('cx', x2.toFixed(1)); pointe.setAttribute('cy', y2.toFixed(1)); }
+        }
+      }
+      const f = REDUIT() ? 0 : ((now - r.started_at) % 60000) / 60000, a0 = -Math.PI / 2, a1 = a0 + Math.max(f, 0.0005) * 2 * Math.PI;
+      const p = a => (120 + 66.5 * Math.cos(a)).toFixed(2) + ' ' + (120 + 66.5 * Math.sin(a)).toFixed(2);
+      sec.setAttribute('d', REDUIT() ? '' : 'M' + p(a0) + 'A66.5 66.5 0 ' + (f > .5 ? 1 : 0) + ' 1 ' + p(a1));
+      VIF = requestAnimationFrame(pas);
+    };
+    pas();
+  }
+
+  /* ---------- l'écran Maintenant, enveloppé ---------- */
+  const vAujourdhui0 = vAujourdhui;
+  vAujourdhui = function () {
+    vAujourdhui0();
+    const sel = $('#qSel'), evt = EVT; EVT = null;
+    const d0 = DSEL || dayStart(Date.now()), auj = d0 === dayStart(Date.now()), r = auj ? running() : null;
+    if (sel) {
+      const box = sel.closest('.choisir'), n = ACTIVITES.size + mesActs().length;
+      sel.hidden = true; sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ch-btn'; b.id = 'chOuvrir'; b.setAttribute('aria-haspopup', 'dialog');
+      b.innerHTML = '<span class="ch-pl" aria-hidden="true">' + IC_G + '</span><span class="ch-tx"><b>' + (r ? 'Choisir une autre activité' : 'Choisir mon activité') + '</b><small>' + n + ' activités, rangées par domaine</small></span>' + IC_H;
+      b.onclick = () => ouvrirChoix(sel); box.appendChild(b);
+    }
+    if (auj) animerCadran(d0, r, evt);
+    if (evt) setTimeout(() => vibrer(evt), 0); // passe après le vibrate(15) d'origine
+  };
+  if (typeof VUE !== 'undefined' && VUE === 'aujourdhui' && $('#main') && $('#qSel')) vAujourdhui();
+})();
 
 </script>
 </body>
